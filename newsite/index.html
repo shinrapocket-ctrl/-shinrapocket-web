@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shinra Pocket Collab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: a sunny toy-box yellow ground with soft dots. Words on the left in fat rounded type; on the right a real video in a squishy frame, with Shinra stepping out of it onto a blue clay hill. Entrances are chunky clay buttons. Single bright look by choice. */
+:root{
+  /* semantic tokens. Palette: ui-ux-pro-max "Kids Learning" (primary blue / play yellow / fun pink).
+     The yellow toy-box ground is the owner's decision (11/20) and stays as --background. */
+  --background:#FFD43B; --background-dot:#FFE58A;
+  --surface:#FFFFFF; --surface-shade:#E8C95A;
+  --foreground:#0F172A;
+  --primary:#2563EB; --on-primary:#FFFFFF; --primary-shade:#1E40AF;
+  --secondary:#F59E0B; --on-secondary:#0F172A; --secondary-shade:#B45309;
+  --accent:#EC4899; --on-accent:#000000; --accent-shade:#BE185D;
+  --border:#E4ECFC; --ring:var(--foreground);
+  /* type: ui-ux-pro-max "Playful Creative" = Fredoka (headings) + Nunito (body); Japanese glyphs fall back to Zen Maru Gothic */
+  --display:"Fredoka","Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --body:"Nunito","Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --latin:"Fredoka","Zen Maru Gothic",system-ui,sans-serif;
+  --dw:900; --bw:500; --lw:700;
+  --u:min(1vw,1.7778vh);
+  --gx:max(16px,calc(var(--u)*3.75));
+  --txt:max(15px,calc(var(--u)*1.3)); --min:max(12px,calc(var(--u)*1));
+  --lh-body:1.7; --lh-tight:1.55;
+  color-scheme:light;
+}
+:root:lang(en){--dw:700}
+:root:lang(zh){--display:"ZCOOL KuaiLe","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--dw:400;--bw:500}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+html{background:var(--background);font-synthesis:none}
+body[data-pg=about]{--background:#9BE3B4;--background-dot:#BDEFCD}
+body[data-pg=collab]{--background:#FFA9CB;--background-dot:#FFC8DD}
+.pn{text-align:right}.srcl{color:inherit;text-decoration:underline;text-underline-offset:2px}
+body{background:var(--background) radial-gradient(circle,var(--background-dot) 18%,transparent 19%) 0 0/calc(var(--u)*3.2) calc(var(--u)*3.2);
+  color:var(--foreground);font-family:var(--body);font-weight:var(--bw);font-size:var(--txt);line-height:var(--lh-body);overflow:hidden}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+h1,h2,h3,.dsp{font-family:var(--display);font-weight:var(--dw);line-height:1.22;letter-spacing:.01em;white-space:pre-line;text-wrap:balance}
+h1,h2,h3,p,li,span{word-break:auto-phrase}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video{display:block}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.small{font-size:var(--min);line-height:var(--lh-tight)}
+
+/* clay: a puffy surface with a soft top light and a pressed-down base */
+.clay{background:var(--c,var(--surface));color:var(--t,var(--foreground));
+  box-shadow:inset 0 calc(var(--u)*-.45) 0 color-mix(in srgb,var(--foreground) 12%,transparent),inset calc(var(--u)*.3) calc(var(--u)*.4) 0 color-mix(in srgb,var(--surface) 55%,transparent),0 calc(var(--u)*.45) 0 var(--cd,var(--surface-shade))}
+
+.app{height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{flex:none;position:relative;z-index:6;display:flex;align-items:center;gap:calc(var(--u)*1.2);height:max(56px,calc(var(--u)*5.4));
+  padding-left:max(var(--gx),env(safe-area-inset-left,0px));padding-right:max(var(--gx),env(safe-area-inset-right,0px))}
+.logo{font:700 max(17px,calc(var(--u)*1.55))/1 var(--latin);white-space:nowrap;min-height:40px;padding:0 1em;border-radius:99px}
+.logo i{font-style:normal;color:var(--primary)}
+.gap{flex:1}
+.pnav,.lang{display:flex;gap:calc(var(--u)*.5)}
+.pnav button,.lang button{font-size:max(13px,calc(var(--u)*1.05));font-weight:700;white-space:nowrap;min-height:36px;padding:0 .9em;border-radius:99px}
+.pnav button:hover{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.pnav button[aria-current="page"]{background:var(--foreground);color:var(--surface)}
+.lang{padding:4px;border-radius:99px;margin-left:calc(var(--u)*1)}
+.lang button{min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;box-sizing:border-box;overflow:hidden;
+  padding-left:max(var(--gx),env(safe-area-inset-left,0px));padding-right:max(var(--gx),env(safe-area-inset-right,0px))}
+
+/* Shinra: a cut-out. The sprite's base is cropped, so a hill always sits in front of the feet. */
+.shinra{position:absolute;aspect-ratio:1;pointer-events:none;z-index:2}
+.rig{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform}
+.spr{position:absolute;inset:0;background:url(images/turn4.webp) 0% 50%/900% 700% no-repeat;transition:opacity .28s ease}
+.hill{position:absolute;z-index:3;border-radius:50% 50% 0 0/100% 100% 0 0;--c:var(--primary);--cd:var(--primary-shade)}
+.spk{position:absolute;width:calc(var(--u)*3);height:auto;z-index:1;overflow:visible}
+
+/* ---------- home ---------- */
+.hw{position:absolute;left:var(--gx);top:calc(var(--u)*2.4);bottom:calc(var(--u)*3);width:calc(var(--u)*51);display:flex;flex-direction:column;z-index:4}
+.chip{align-self:flex-start;font-size:max(14px,calc(var(--u)*1.35));font-weight:var(--lw);padding:.25em 1em .3em;border-radius:99px;--c:var(--primary);--cd:var(--primary-shade);--t:var(--on-primary)}
+#v-home h1{font-size:calc(var(--u)*5.3);margin-top:calc(var(--u)*1.6)}
+:root:lang(en) #v-home h1{font-size:calc(var(--u)*5);line-height:1.08}
+.sub{margin-top:calc(var(--u)*1.8);font-size:max(16px,calc(var(--u)*1.85));font-weight:var(--lw);line-height:var(--lh-tight)}
+.doors{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6) calc(var(--u)*1.6);width:calc(var(--u)*46)}
+.door{display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:calc(var(--u)*8.2);padding:calc(var(--u)*.8) calc(var(--u)*2);
+  border-radius:calc(var(--u)*3) calc(var(--u)*4) calc(var(--u)*3.4) calc(var(--u)*2.6)/calc(var(--u)*3.6) calc(var(--u)*2.8) calc(var(--u)*3.8) calc(var(--u)*3);
+  rotate:var(--r,0deg);transition:translate .15s,rotate .15s}
+.door:hover,.door:focus-visible{translate:0 calc(var(--u)*-.35);rotate:0deg}
+.door:active{translate:0 calc(var(--u)*.2)}
+.door .nm{font:var(--dw) calc(var(--u)*2.5)/1.15 var(--display);white-space:nowrap}
+.door .ns{font-size:var(--min);font-weight:var(--lw);margin-top:.25em}
+.door.d1 .nm{font-family:var(--latin);font-weight:700}
+/* clay icons pop out of the top-right corner of each entrance */
+.door{position:relative;padding-right:calc(var(--u)*6.4)}
+.door .ic{position:absolute;right:calc(var(--u)*-.6);top:50%;width:calc(var(--u)*6.6);translate:0 -55%;rotate:8deg;pointer-events:none;filter:drop-shadow(0 calc(var(--u)*.3) 0 color-mix(in srgb,var(--foreground) 18%,transparent));transition:rotate .25s cubic-bezier(.3,1.6,.5,1),scale .25s cubic-bezier(.3,1.6,.5,1)}
+.door:hover .ic,.door:focus-visible .ic{rotate:-6deg;scale:1.12}
+.flow li.st{display:flex;align-items:center;gap:.35em}
+.flow .fi{width:1.9em;height:1.9em;margin:-.5em 0 -.5em -.5em}
+.d1{--c:var(--secondary);--cd:var(--secondary-shade);--t:var(--on-secondary);--r:-1.5deg}
+.d2{--c:var(--surface);--cd:var(--surface-shade);--r:1deg}
+.d3{--c:var(--accent);--cd:var(--accent-shade);--t:var(--on-accent);--r:1.2deg}
+.d4{--c:var(--primary);--cd:var(--primary-shade);--t:var(--on-primary);--r:-1deg}
+
+.show{position:absolute;left:calc(var(--u)*54);right:0;top:0;bottom:0}
+.cloud{position:absolute;z-index:1;width:calc(var(--u)*13);height:auto;overflow:visible}
+#v-home .cloud{left:calc(var(--u)*25);top:calc(var(--u)*5.5)}
+.tv{position:absolute;left:calc(var(--u)*4.4);top:calc(var(--u)*2.4);height:calc(var(--u)*40.5);aspect-ratio:480/854;max-width:100%;rotate:-2.5deg;z-index:2;
+  border:calc(var(--u)*.75) solid var(--surface);border-radius:calc(var(--u)*3.2);overflow:hidden;background:var(--foreground);
+  box-shadow:0 calc(var(--u)*.6) 0 var(--surface-shade)}
+.tv video,.tv .still{width:100%;height:100%;object-fit:cover}
+.tv .still{position:absolute;inset:0;display:none}
+.steps{position:absolute;left:calc(var(--u)*.6);top:calc(var(--u)*8);bottom:calc(var(--u)*13);display:flex;flex-direction:column;justify-content:space-between;z-index:4}
+.steps li{display:flex;align-items:center;gap:.5em;font:var(--dw) max(18px,calc(var(--u)*2.2))/1 var(--display);padding:.5em 1.2em .55em .5em;border-radius:99px;
+  --c:var(--surface);transition:background .2s,color .2s,scale .2s}
+.steps li:nth-child(2){translate:calc(var(--u)*-1.4) 0}
+.steps b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--foreground);color:var(--surface);font:700 .8em/1 var(--latin)}
+.steps li.on{--c:var(--primary);--cd:var(--primary-shade);--t:var(--on-primary);scale:1.08}
+.steps li.on b{background:var(--on-primary);color:var(--primary)}
+.note{position:absolute;left:calc(var(--u)*4.8);top:calc(var(--u)*45);z-index:4;font-size:var(--min);white-space:nowrap}
+#v-home .shinra{width:calc(var(--u)*27);right:calc(var(--u)*-3.2);bottom:calc(var(--u)*1.4)}
+#v-home .hill{width:calc(var(--u)*25);height:calc(var(--u)*6.5);right:calc(var(--u)*-4.4);bottom:calc(var(--u)*-1.5)}
+#v-home .s1{left:calc(var(--u)*39);top:calc(var(--u)*2.6);width:calc(var(--u)*3.4)}
+#v-home .s2{left:calc(var(--u)*33);top:calc(var(--u)*17);width:calc(var(--u)*2)}
+
+/* ---------- pages ---------- */
+.pg{position:absolute;inset:0;box-sizing:border-box;padding-left:inherit;padding-right:inherit}
+.pg h2{font-size:calc(var(--u)*4.8)}
+.lead{font-size:max(16px,calc(var(--u)*1.7));line-height:var(--lh-tight)}
+.ph{overflow:hidden;aspect-ratio:4/5;max-width:100%;border:calc(var(--u)*.6) solid var(--surface);background:var(--surface);
+  border-radius:44% 56% 52% 48%/40% 44% 56% 60%}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pn{position:absolute;right:var(--gx);bottom:calc(var(--u)*1.6)}
+
+/* what we do: three scenes in story order */
+.concept h2{position:absolute;left:var(--gx);top:calc(var(--u)*2.6);white-space:nowrap}
+.trio{position:absolute;left:var(--gx);right:var(--gx);top:calc(var(--u)*11.5);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*5)}
+.trio li{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.trio li:nth-child(2){translate:0 calc(var(--u)*2.6)}
+.trio li:nth-child(3){translate:0 calc(var(--u)*-.6)}
+.trio .ph{height:calc(var(--u)*24);rotate:var(--r)}
+.trio li:nth-child(1) .ph{--r:-3deg}.trio li:nth-child(2) .ph{--r:2deg;border-radius:52% 48% 44% 56%/56% 46% 54% 44%}.trio li:nth-child(3) .ph{--r:-1.5deg;border-radius:48% 52% 58% 42%/44% 56% 44% 56%}
+.trio .coin{position:absolute;top:calc(var(--u)*-1.2);left:calc(50% - var(--u)*11);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;display:grid;place-items:center;
+  font:700 calc(var(--u)*2.2)/1 var(--latin);--c:var(--primary);--cd:var(--primary-shade);--t:var(--on-primary);z-index:2}
+.trio h3{font-size:calc(var(--u)*2.4);margin-top:calc(var(--u)*1.4)}
+.trio p{font-size:max(14px,calc(var(--u)*1.3));line-height:var(--lh-tight);margin-top:.3em;max-width:22em}
+.arw{position:absolute;top:calc(var(--u)*8);width:calc(var(--u)*6);right:calc(var(--u)*-5.6);z-index:3}
+
+/* about */
+.about .shinra{width:min(calc(var(--u)*40),520px);left:calc(var(--u)*-1);bottom:calc(var(--u)*1.5)}
+.about .hill{width:calc(var(--u)*44);height:calc(var(--u)*8);left:calc(var(--u)*-4);bottom:calc(var(--u)*-2)}
+.about .words{position:absolute;left:calc(var(--u)*44);right:var(--gx);top:calc(var(--u)*3)}
+.about .nm{font-size:calc(var(--u)*10);line-height:1}
+:root:lang(en) .about .nm{font-size:calc(var(--u)*9)}
+.bubble{position:relative;display:inline-block;margin-top:calc(var(--u)*2.2);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);border-radius:calc(var(--u)*3.4);
+  font:var(--dw) calc(var(--u)*2.4)/1.4 var(--display);white-space:pre-line}
+.bubble::before{content:"";position:absolute;left:calc(var(--u)*-1.6);bottom:calc(var(--u)*1.6);border:calc(var(--u)*1) solid transparent;border-right:calc(var(--u)*1.8) solid var(--surface);border-left:0}
+.facts{margin-top:calc(var(--u)*2.6);display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.3)}
+.facts li{padding:.5em 1.2em .55em;border-radius:99px;font-weight:var(--lw);font-size:max(15px,calc(var(--u)*1.5));rotate:var(--r)}
+.facts li:nth-child(1){--c:var(--secondary);--cd:var(--secondary-shade);--t:var(--on-secondary);--r:-1deg}
+.facts li:nth-child(2){--c:var(--accent);--cd:var(--accent-shade);--t:var(--on-accent);--r:1deg;margin-left:calc(var(--u)*3)}
+.facts li:nth-child(3){--c:var(--surface);--r:-.5deg;margin-left:calc(var(--u)*1)}
+.about .s1{left:calc(var(--u)*34);top:calc(var(--u)*6)}
+.about .cloud{left:calc(var(--u)*6);top:calc(var(--u)*4);width:calc(var(--u)*15)}
+
+/* collab */
+.collab .words{position:absolute;left:var(--gx);top:calc(var(--u)*2.6);width:calc(var(--u)*42)}
+.collab .lead{margin-top:calc(var(--u)*1.2)}
+.flowbox{margin-top:calc(var(--u)*3.6)}
+.collab .shinra{width:calc(var(--u)*22);left:calc(var(--u)*6);bottom:calc(var(--u)*.8)}
+.collab .hill{width:calc(var(--u)*30);height:calc(var(--u)*6);left:calc(var(--u)*1);bottom:calc(var(--u)*-2)}
+.flowbox h3{font-size:calc(var(--u)*1.7)}
+.flow{margin-top:calc(var(--u)*1);display:flex;align-items:center;flex-wrap:wrap;gap:calc(var(--u)*.6)}
+.flow li{padding:.45em 1em .5em;border-radius:99px;font-weight:var(--lw);font-size:max(14px,calc(var(--u)*1.35));white-space:nowrap}
+.flow li.st{--c:var(--surface)}
+.flow li.st:last-child{--c:var(--primary);--cd:var(--primary-shade);--t:var(--on-primary)}
+.flow .to{padding:0;width:calc(var(--u)*2.4);box-shadow:none;background:none}
+.flow .to svg{width:100%;display:block}
+.kinds{position:absolute;left:calc(var(--u)*48);right:var(--gx);top:calc(var(--u)*2.4);display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
+.kinds li{display:flex;align-items:center;gap:calc(var(--u)*2.2);min-width:0}
+.kinds li:nth-child(2){margin-left:calc(var(--u)*5)}
+.kinds li:nth-child(3){margin-left:calc(var(--u)*1.5)}
+.kinds .ph{flex:none;width:calc(var(--u)*12.5);aspect-ratio:1;border-radius:50% 46% 54% 50%/48% 54% 46% 52%}
+.kinds div{min-width:0}
+.kinds h3{font-size:calc(var(--u)*2.5);line-height:1.25}
+.kinds p{font-size:max(14px,calc(var(--u)*1.3));line-height:var(--lh-tight);margin-top:.3em;max-width:24em}
+.kinds .tagc{display:inline-block;font-size:var(--min);padding:.1em .8em;border-radius:99px;margin-bottom:.4em;font-weight:var(--lw);--c:var(--primary);--cd:var(--primary-shade);--t:var(--on-primary)}
+
+/* contact */
+.contact .words{position:absolute;left:var(--gx);top:calc(var(--u)*4);width:calc(var(--u)*56);z-index:4}
+.contact h2{font-size:calc(var(--u)*5.6)}
+.contact .lead{margin-top:calc(var(--u)*1.6)}
+.btn{display:inline-flex;align-items:center;margin-top:calc(var(--u)*2.6);min-height:max(56px,calc(var(--u)*5.6));padding:0 1.6em;border-radius:99px;
+  font:var(--dw) max(18px,calc(var(--u)*1.9))/1.2 var(--display);--c:var(--primary);--cd:var(--primary-shade);--t:var(--on-primary)}
+.btn:disabled{cursor:not-allowed}
+/* inquiry form */
+.ask{border:0;padding:0;background:none;max-width:min(640px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);overflow:auto}
+.ask::backdrop{background:color-mix(in srgb,var(--foreground) 45%,transparent)}
+.ask form{display:grid;gap:14px;padding:28px;border-radius:28px;font:var(--bw) 16px/1.5 var(--body)}
+.ask h2{font:var(--dw) 26px/1.2 var(--display);margin:0}
+.ask label{display:grid;gap:6px;font-weight:var(--lw)}
+.ask input:not([type=radio]):not([type=checkbox]),.ask textarea{font:inherit;font-weight:var(--bw);color:var(--foreground);background:color-mix(in srgb,var(--border) 40%,var(--surface));border:2px solid var(--border);border-radius:14px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
+.ask input:focus-visible,.ask textarea:focus-visible,.ask button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.ask [aria-invalid=true]{border-color:var(--accent-shade)!important}
+.ask fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.ask legend{font-weight:var(--lw);margin-bottom:6px;width:100%}
+.ask .ck{display:flex;align-items:center;gap:8px;font-weight:var(--bw);min-height:44px}
+.ask .ck input{width:20px;height:20px;accent-color:var(--primary);flex:none}
+.ask-st{margin:0;min-height:1.5em;font-weight:var(--lw)}
+.ask-st.ng{color:var(--accent-shade)}
+.ask-b{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.ask-b .btn{margin-top:0}
+.ask .ghost{--c:var(--surface);--cd:var(--surface-shade);--t:var(--foreground)}
+
+.soonp{margin-top:calc(var(--u)*1.4)}
+.contact .shinra{width:min(calc(var(--u)*36),520px);right:calc(var(--u)*5);bottom:calc(var(--u)*1.5)}
+.contact .hill{width:calc(var(--u)*42);height:calc(var(--u)*8);right:calc(var(--u)*2);bottom:calc(var(--u)*-2.4)}
+.contact .bubble{position:absolute;right:calc(var(--u)*31);top:calc(var(--u)*24.5);margin:0;z-index:4}
+.contact .bubble::before{left:auto;right:calc(var(--u)*-1.6);border-right:0;border-left:calc(var(--u)*1.8) solid var(--surface)}
+
+/* ---------- phone: one column, the page scrolls ---------- */
+@media (max-width:699px){
+  :root{--u:1vw;--gx:16px;--txt:15px;--min:12px}
+  body{background-size:22px 22px}
+  .bar{flex-wrap:wrap;height:auto;padding-block:8px 6px;gap:6px 8px}
+  .lang{margin-left:0}
+  .pnav{order:3;width:100%;overflow-x:auto;gap:2px}
+  .view{overflow-x:clip;overflow-y:auto;padding-bottom:28px}
+  .hw,.show,.pg,.concept h2,.trio,.about .words,.collab .words,.kinds,.contact .words,.pn{position:static;width:auto;inset:auto}
+  #v-home{display:flex;flex-direction:column;padding-top:8px}
+  .hw{display:contents}
+  #v-home>*,.hw>*{flex-shrink:0}
+  .chip{order:1}#v-home h1{order:2}.sub{order:3}.show{order:4}.doors{order:5}
+  #v-home h1{font-size:min(38px,9.6vw);margin-top:12px}
+  :root:lang(en) #v-home h1{font-size:min(34px,8.6vw)}
+  .sub{font-size:16px;margin-top:10px}
+  .show{position:relative;height:118vw;margin-top:14px}
+  #v-home .cloud{left:2vw;top:2vw;width:20vw}
+  .tv{left:22vw;top:2vw;height:104vw;border-width:6px;border-radius:22px}
+  .steps{left:0;top:16vw;bottom:24vw}
+  .steps li{font-size:18px}
+  .steps li:nth-child(2){translate:none}
+  .note{left:22vw;top:110vw}
+  #v-home .shinra{width:40vw;right:-7vw;bottom:9vw}
+  #v-home .hill{width:40vw;height:10vw;right:-10vw;bottom:6vw}
+  #v-home .s1{left:auto;right:4vw;top:4vw;width:8vw}
+  #v-home .s2{display:none}
+  .doors{width:auto;margin-top:18px;gap:14px 12px}
+  .door{min-height:74px;padding:10px 14px;border-radius:22px 28px 24px 18px/26px 20px 28px 22px}
+  .door .nm{font-size:min(22px,5.6vw)}
+  .pg{padding:0}
+  .pg h2,.contact h2{font-size:min(34px,8.8vw)}
+  .concept h2{white-space:pre-line;padding-top:10px}
+  .trio{display:flex;flex-direction:column;gap:30px;margin-top:22px}
+  .trio li:nth-child(n){translate:none}
+  .trio .ph{height:auto;width:62vw}
+  .trio .coin{width:40px;height:40px;font-size:20px;top:-8px;left:calc(50% - 34vw)}
+  .trio h3{font-size:22px;margin-top:12px}
+  .trio p{font-size:15px}
+  .arw{display:none}
+  .pn{margin-top:20px}
+  .about .words{padding-top:10px}
+  .about .nm,:root:lang(en) .about .nm{font-size:min(72px,19vw)}
+  .bubble{font-size:20px;padding:12px 18px;border-radius:24px}
+  .bubble::before{display:none}
+  .facts li{font-size:15px}
+  .facts li:nth-child(n){margin-left:0}
+  .about .shinra{position:relative;display:block;width:86vw;left:auto;bottom:auto;margin:10px auto 0}
+  .about .hill{position:relative;display:block;width:auto;height:16vw;left:auto;bottom:auto;margin:-16vw -16px 0}
+  .about .s1{display:none}
+  .collab .words{padding-top:10px}
+  .kinds{margin-top:22px;gap:18px}
+  .kinds li:nth-child(n){margin-left:0}
+  .kinds .ph{width:26vw;border-width:4px}
+  .kinds h3{font-size:19px}
+  .kinds p{font-size:14px}
+  .flowbox{margin-top:26px}
+  .collab .peek{position:relative;height:52vw;margin:16px -16px -28px;overflow:hidden}
+  .collab .shinra{width:50vw;left:12vw;bottom:2vw}
+  .collab .hill{width:76vw;height:13vw;left:0;bottom:-4vw}
+  .about .cloud{display:none}
+  .flowbox h3{font-size:17px}
+  .flow li{font-size:14px}
+  .flow .to{width:22px}
+  .contact .words{padding-top:14px}
+  .btn{margin-top:18px}
+  .contact .flowbox{margin-top:26px}
+  .contact .peek{position:relative;height:74vw;margin:16px -16px -28px;overflow:hidden}
+  .contact .shinra{width:72vw;right:6vw;bottom:2vw}
+  .contact .hill{width:84vw;height:14vw;right:0;bottom:-4vw}
+  .contact .bubble{right:auto;left:16px;top:6vw;font-size:18px}
+}
+/* Shinra is alive: slow breathing on the inner sheet, a little hop on the holder when an entrance is touched */
+/* breathing and sway are driven from script (each breath differs). The hop crouches first, stretches in the air and squashes on landing. */
+.shinra{transform-origin:50% 100%}
+.shinra.hop{animation:hop .62s cubic-bezier(.3,1.3,.5,1)}
+.shinra.hopbig{animation:hop 0.8s cubic-bezier(.3,1.3,.5,1)}
+.pose{position:absolute;inset:0;background:50% 50%/100% 100% no-repeat;opacity:0;transition:opacity .28s ease}
+.s2{transition:none}
+.shinra.posing .spr{opacity:0!important}
+.shinra.posing .pose{opacity:1}
+.eye{position:absolute;inset:0;display:none;background:0 0/700% 300% no-repeat}
+.eye{transition:opacity .06s}
+.shinra.posing .eye{opacity:0}
+@keyframes hop{0%{translate:0 0;scale:1 1}14%{translate:0 0;scale:1.06 .9}38%{translate:0 -6%;scale:.95 1.07}62%{translate:0 0;scale:1.08 .9}78%{translate:0 -1.2%;scale:.98 1.02}100%{translate:0 0;scale:1 1}}
+.collab .flow{flex-wrap:nowrap}.collab .flow .to{width:calc(var(--u)*1.5)}.collab .flow li{font-size:max(13px,calc(var(--u)*1.2));padding:.4em .8em .45em}
+@media (max-width:699px){.collab .flow{flex-wrap:wrap}.door{padding-right:60px}.door .ic{width:58px;right:-4px}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .tv .still{display:block}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="-2 -2 28 28"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" style="fill:var(--surface);stroke:var(--foreground)" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="cloud" viewBox="0 0 120 60"><path d="M18 52C5 51 4 34 16 31C14 17 31 11 39 20C43 5 65 3 71 18C79 7 99 11 97 28C111 28 115 49 101 52Z" style="fill:var(--surface);stroke:var(--foreground)" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 60 30"><path d="M3 20C14 6 32 4 50 13" fill="none" style="stroke:var(--foreground)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M42 6L53 14L41 20" fill="none" style="stroke:var(--foreground)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="app" id="stage">
+  <header class="bar">
+    <button class="logo clay" id="home-btn">Shinra<i> </i>Pocket</button>
+    <span class="gap"></span>
+    <nav class="pnav" id="pnav" aria-label="Pages" hidden></nav>
+    <div class="lang clay" role="group" aria-label="Language">
+      <button data-l="ja" aria-pressed="true">日本語</button>
+      <button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="zh" aria-pressed="false">中文</button>
+    </div>
+  </header>
+  <main>
+    <div class="view" id="v-home">
+      <div class="hw">
+        <p class="chip clay" data-i="tag"></p>
+        <h1 data-i="h1"></h1>
+        <p class="sub" data-i="sub"></p>
+        <nav class="doors" id="menu" aria-label="Pages"></nav>
+      </div>
+      <div class="show">
+        <svg class="cloud" viewBox="0 0 120 60" aria-hidden="true"><use href="#cloud"/></svg>
+        <figure class="tv">
+          <video id="loop" autoplay muted loop playsinline preload="auto" poster="images/hero_poster.webp" data-a="xv">
+            <source src="images/hero_loop.webm" type="video/webm">
+            <source src="images/hero_loop.mp4" type="video/mp4">
+          </video>
+          <img class="still" src="images/hero_poster.webp" alt="" data-a="xv">
+        </figure>
+        <ol class="steps" id="steps">
+          <li class="clay on"><b>1</b><span data-i="st1"></span></li>
+          <li class="clay"><b>2</b><span data-i="st2"></span></li>
+          <li class="clay"><b>3</b><span data-i="st3"></span></li>
+        </ol>
+        <p class="note" data-i="note"></p>
+        <svg class="spk s1" aria-hidden="true"><use href="#spark"/></svg>
+        <div class="shinra" role="img" aria-label="Shinra"></div>
+        <div class="hill clay"></div>
+      </div>
+    </div>
+    <div class="view" id="v-page" hidden>
+      <section class="pg concept" data-p="concept" hidden>
+        <h2 data-i="s1h"></h2>
+        <ol class="trio">
+          <li><span class="coin clay">1</span><figure class="ph"><img src="images/scene_hero.webp" alt="" data-a="x1"></figure><h3 data-i="t1h"></h3><p data-i="t1p"></p><svg class="arw" viewBox="0 0 60 30" aria-hidden="true"><use href="#arrow"/></svg></li>
+          <li><span class="coin clay">2</span><figure class="ph"><img src="images/scene_seal.webp" alt="" data-a="x2"></figure><h3 data-i="t2h"></h3><p data-i="t2p"></p><svg class="arw" viewBox="0 0 60 30" aria-hidden="true"><use href="#arrow"/></svg></li>
+          <li><span class="coin clay">3</span><figure class="ph"><img src="images/scene_open.webp" alt="" data-a="x3"></figure><h3 data-i="t3h"></h3><p data-i="t3p"></p></li>
+        </ol>
+        <p class="pn small"><span data-i="pn"></span><br><span data-i="srcp"></span> <a class="srcl" href="https://www.youtube.com/shorts/khcQ8S4s72g" target="_blank" rel="noopener" data-i="src1"></a> / <a class="srcl" href="https://www.youtube.com/shorts/CwyBrp2oGc4" target="_blank" rel="noopener" data-i="src2"></a></p>
+      </section>
+      <section class="pg about" data-p="about" hidden>
+        <div class="words">
+          <h2 class="nm" data-i="cn"></h2>
+          <p class="bubble clay" data-i="av"></p>
+          <ul class="facts">
+            <li class="clay" data-i="f1"></li>
+            <li class="clay" data-i="f2"></li>
+            <li class="clay" data-i="f3"></li>
+          </ul>
+        </div>
+        <svg class="spk s1" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="cloud" viewBox="0 0 120 60" aria-hidden="true"><use href="#cloud"/></svg>
+        <div class="shinra" role="img" aria-label="Shinra"></div>
+        <div class="hill clay"></div>
+      </section>
+      <section class="pg collab" data-p="collab" hidden>
+        <div class="words">
+          <h2 data-i="s2h"></h2>
+          <p class="lead" data-i="s2p"></p>
+          <div class="flowbox">
+            <h3 data-i="flowh"></h3>
+            <ol class="flow" data-flow></ol>
+          </div>
+        </div>
+        <ul class="kinds">
+          <li><figure class="ph"><img src="images/scene_toy.webp" alt="" data-a="x5"></figure><div><h3 data-i="c1h"></h3><p data-i="c1p"></p></div></li>
+          <li><figure class="ph"><img src="images/scene_open.webp" alt="" data-a="x3"></figure><div><h3 data-i="c2h"></h3><p data-i="c2p"></p></div></li>
+          <li><figure class="ph"><img src="images/scene_fight.webp" alt="" data-a="x6"></figure><div><h3 data-i="c3h"></h3><p data-i="c3p"></p></div></li>
+        </ul>
+        <div class="peek">
+          <div class="shinra" role="img" aria-label="Shinra"></div>
+          <div class="hill clay"></div>
+        </div>
+      </section>
+      <section class="pg contact" data-p="contact" hidden>
+        <div class="words">
+          <h2 data-i="s4h"></h2>
+          <p class="lead" data-i="s4p"></p>
+          <button class="btn clay" id="cta-btn" data-i="cta"></button>
+          <p class="soonp small" data-i="soonp"></p>
+          <div class="flowbox">
+            <h3 data-i="flowh"></h3>
+            <ol class="flow" data-flow></ol>
+          </div>
+        </div>
+        <div class="peek">
+          <p class="bubble clay" data-i="wait"></p>
+          <div class="shinra" role="img" aria-label="Shinra"></div>
+          <div class="hill clay"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="ask" class="ask" aria-labelledby="ask-h">
+  <form id="ask-f" class="clay" novalidate>
+    <h2 id="ask-h" data-i="f_t"></h2>
+    <p class="small" data-i="f_lead"></p>
+    <label><span data-i="f_co"></span><input name="company" required maxlength="120" autocomplete="organization"></label>
+    <label><span data-i="f_nm"></span><input name="name" required maxlength="80" autocomplete="name"></label>
+    <label><span data-i="f_em"></span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+    <label><span data-i="f_pr"></span><input name="product" required maxlength="160"></label>
+    <label><span data-i="f_url"></span><input name="url" type="url" maxlength="400" placeholder="https://"></label>
+    <fieldset><legend data-i="f_kind"></legend>
+      <label class="ck"><input type="radio" name="kind" value="short" checked><span data-i="f_k1"></span></label>
+      <label class="ck"><input type="radio" name="kind" value="long"><span data-i="f_k2"></span></label>
+      <label class="ck"><input type="radio" name="kind" value="anime"><span data-i="f_k3"></span></label>
+      <label class="ck"><input type="radio" name="kind" value="undecided"><span data-i="f_k4"></span></label>
+    </fieldset>
+    <label><span data-i="f_when"></span><input name="when" maxlength="80"></label>
+    <label><span data-i="f_msg"></span><textarea name="message" required maxlength="2000" rows="4"></textarea></label>
+    <label class="ck"><input type="checkbox" name="agree" required><span data-i="f_ok"></span></label>
+    <p class="ask-st" id="ask-st" role="status" aria-live="polite"></p>
+    <div class="ask-b"><button type="button" class="btn clay ghost" id="ask-x" data-i="f_cancel"></button><button class="btn clay" id="ask-go" data-i="f_send"></button></div>
+  </form>
+</dialog>
+<script>
+const T={
+ja:{tag:"企業の方へ",
+h1:"御社のおもちゃを、\nアニメの主役に。",sub:"しんらの3Dアニメ（AIで制作）と、本物の開封動画を作ります。",
+st1:"アニメ",st2:"封印",st3:"開封",note:"これまでに公開した動画の一部です",srcp:"元の動画（YouTube・2026年11月21日確認）：",src1:"アニメ第1話",src2:"その続きの開封",
+n2:"Shinra Pocket",n2s:"やっていること",n1:"しんらとは",n1s:"キャラクター",n3:"コラボ",n3s:"できること",n5:"ご相談",n5s:"すすめ方と窓口",
+s1h:"1本の動画に、3つの場面。",
+t1h:"アニメで冒険",t1p:"しんらと御社のキャラが、物語の中で冒険します。",
+t2h:"おもちゃに封印",t2p:"最後に、わるものをおもちゃに閉じこめます。",
+t3h:"本物を開ける",t3p:"その封印を、本物の手で開けて見せます。",
+pn:"これまでに公開した動画の場面です。",
+cn:"しんら",av:"ぼく、しんら。\n白い竜だよ。",f1:"わるものを、おもちゃに封印するよ。",f2:"金の玉は、ぜったい はなさない。",f3:"日本語・英語・中国語で話すよ。",
+s2h:"主役は、\n御社のおもちゃ。",s2p:"しんらは、わき役です。",
+c1h:"おもちゃのPR",c1p:"商品のキャラが物語に出て、最後に本物を開けます。",c2h:"TikTokショップの商品紹介",c2p:"物語のあと、手に取って商品を見せます。",c3h:"ゲームの世界で冒険",c3p:"しんらがゲームの世界に入って、冒険します。",
+flowh:"すすめ方",fl1:"お問い合わせ",fl2:"商談",fl3:"お見積りのご提示",
+s4h:"どんなおもちゃか、\n教えてください。",s4p:"お見積りは、商談のあとにお出しします。",f_t:"見積もりのご依頼",f_lead:"わかる範囲で大丈夫です。担当者がメールでお返事します。",f_co:"会社名（必須）",f_nm:"ご担当者名（必須）",f_em:"メールアドレス（必須）",f_pr:"商品名（必須）",f_url:"商品のURL（あれば）",f_kind:"ほしい動画",f_k1:"縦の短い動画",f_k2:"横長の動画",f_k3:"アニメ＋開封",f_k4:"まだ決めていない",f_when:"ご希望の時期（あれば）",f_msg:"ご相談内容（必須）",f_ok:"入力した内容を、Shinra Pocket の担当者が読むことに同意します（必須）",f_cancel:"閉じる",f_send:"送る",f_sending:"送っています…",f_done:"受け取りました。担当者からメールでお返事します。",f_miss:"必須の項目を入れてください。",f_ng:"この画面からは送れませんでした。時間をおいて、もう一度お試しください。",cta:"見積もりを依頼する",soonp:"商品名・商品のURL・ほしい動画の形から相談できます。見積もりでは、企画の案・できあがりの目安・使える範囲をお伝えします。直しの回数や、ほかでの使い方、チャンネルに出すかどうかも、そのときに決めます。ボタンから、そのまま送れます。",wait:"まってるよ！",h1b:"玩具のPRに、\n開封動画を。",subb:"しんらの3Dアニメ（AIで制作）も付けられます。",
+xv:"動画。しんらのアニメ、金のかごへの封印、手でおもちゃの袋と宝箱を開ける場面",x1:"アニメの場面。しんらが金の玉を抱えている",x2:"アニメの場面。金のかごの中に竜が閉じこめられている",x3:"実写。ピンクの袋を両手で開けていて、中におもちゃが見える",x5:"実写。金と赤のおもちゃに、手で人形をのせている",x6:"アニメの場面。しんらが光る剣で竜と戦っている"},
+en:{tag:"For toy brands",
+h1:"Your toy,\nthe star of an anime.",sub:"Toy unboxing videos for brands, with an AI-made Shinra 3D story.",
+st1:"Anime",st2:"Seal",st3:"Unbox",note:"Clips from videos we have published",srcp:"Original videos (YouTube, checked 21 Nov 2026):",src1:"Anime episode 1",src2:"The unboxing that follows",
+n2:"Shinra Pocket",n2s:"What we do",n1:"Meet Shinra",n1s:"The character",n3:"Collab",n3s:"What we make",n5:"Talk to us",n5s:"Steps and contact",
+s1h:"One video, three scenes.",
+t1h:"An anime adventure",t1p:"Shinra and your characters go on a quest.",
+t2h:"Sealed in a toy",t2p:"At the end, the villain gets locked inside a toy.",
+t3h:"Opened for real",t3p:"Then real hands open that seal on camera.",
+pn:"Scenes from videos we have already published.",
+cn:"Shinra",av:"Hi, I'm Shinra.\nA white dragon.",f1:"I seal villains inside toys.",f2:"I never let go of my golden orb.",f3:"I speak Japanese, English and Chinese.",
+s2h:"Your toy\nis the star.",s2p:"Shinra plays the sidekick.",
+c1h:"Toy promotion",c1p:"Your characters join the story, then we open the real toy.",c2h:"TikTok Shop product videos",c2p:"After the story, we pick the product up and show it.",c3h:"Adventures in your game",c3p:"Shinra jumps into your game world and goes on a quest.",
+flowh:"How it works",fl1:"Your inquiry",fl2:"A meeting",fl3:"Your quote",
+s4h:"Tell us about\nyour toy.",s4p:"Your quote comes after we talk.",f_t:"Request a quote",f_lead:"Share what you can. We will reply by email.",f_co:"Company (required)",f_nm:"Your name (required)",f_em:"Email (required)",f_pr:"Product name (required)",f_url:"Product link (optional)",f_kind:"Video you want",f_k1:"Short vertical video",f_k2:"Landscape video",f_k3:"Anime + unboxing",f_k4:"Not decided yet",f_when:"Preferred timing (optional)",f_msg:"Your request (required)",f_ok:"I agree that the Shinra Pocket team will read what I send (required)",f_cancel:"Close",f_send:"Send",f_sending:"Sending…",f_done:"Received. We will reply by email.",f_miss:"Please fill in the required fields.",f_ng:"This page could not send it. Please try again later.",cta:"Request a quote",soonp:"Start with your product name, a product link and the kind of video you want. With the quote we share a story idea, a rough schedule and how you can use the video. Revisions, reuse and whether it goes on our channel are agreed then. Use the button to send your request.",wait:"See you soon!",h1b:"Unboxing videos\nthat sell your toy.",subb:"Add an AI-made Shinra 3D story if you like.",
+xv:"Video: Shinra anime, a golden cage sealing, then hands opening a toy bag and a treasure chest",x1:"Anime scene: Shinra holding a golden orb",x2:"Anime scene: a dragon locked inside a golden cage",x3:"Real footage: two hands tearing open a pink bag with a toy inside",x5:"Real footage: a hand placing a figure on a gold and red toy",x6:"Anime scene: Shinra fighting a dragon with a glowing sword"},
+zh:{tag:"致玩具企业",
+h1:"让贵公司的玩具，\n当动画主角。",sub:"面向玩具品牌的开箱视频制作，可加入AI制作的森罗3D动画。",
+st1:"动画",st2:"封印",st3:"开箱",note:"以上是我们已发布视频的片段",srcp:"原视频（YouTube，2026年11月21日确认）：",src1:"动画第1集",src2:"后续开箱",
+n2:"Shinra Pocket",n2s:"我们在做的事",n1:"关于森罗",n1s:"角色介绍",n3:"品牌合作",n3s:"合作形式",n5:"商务洽谈",n5s:"流程与窗口",
+s1h:"一支视频，三个场面。",
+t1h:"动画冒险",t1p:"森罗和贵公司的角色，在故事里一起冒险。",
+t2h:"封印进玩具",t2p:"最后，把坏蛋关进玩具里。",
+t3h:"亲手打开",t3p:"再用真实的双手，打开这个封印。",
+pn:"以上是我们已发布视频中的画面。",
+cn:"森罗",av:"我是森罗，\n一条白龙。",f1:"我会把坏蛋封印进玩具。",f2:"金色宝珠，绝不放手。",f3:"我会说日语、英语和中文。",
+s2h:"主角，\n是贵公司的玩具。",s2p:"森罗甘当配角。",
+c1h:"玩具推广",c1p:"产品角色出现在故事里，最后打开真正的玩具。",c2h:"TikTok Shop 商品介绍",c2p:"故事结束后，拿在手里展示商品。",c3h:"游戏世界冒险",c3p:"森罗走进游戏世界，展开冒险。",
+flowh:"合作流程",fl1:"咨询",fl2:"洽谈",fl3:"提交估价单",
+s4h:"先告诉我们，\n是什么玩具。",s4p:"估价单在洽谈之后提交。",f_t:"获取报价",f_lead:"填写您知道的部分即可。我们会通过邮件回复。",f_co:"公司名称（必填）",f_nm:"联系人（必填）",f_em:"邮箱（必填）",f_pr:"商品名称（必填）",f_url:"商品链接（选填）",f_kind:"想要的视频",f_k1:"竖屏短视频",f_k2:"横屏视频",f_k3:"动画＋开箱",f_k4:"尚未决定",f_when:"期望时间（选填）",f_msg:"咨询内容（必填）",f_ok:"我同意 Shinra Pocket 的负责人阅读所填写的内容（必填）",f_cancel:"关闭",f_send:"发送",f_sending:"发送中…",f_done:"已收到。负责人会通过邮件回复您。",f_miss:"请填写必填项。",f_ng:"本页面暂时无法发送，请稍后再试。",cta:"获取报价",soonp:"提供商品名称、商品链接和想要的视频形式即可咨询。报价时我们会说明剧情方案、大致交期和使用范围。修改次数、二次使用以及是否在我们的频道发布，也在报价时确定。点击按钮即可直接发送。",wait:"等你哦！",h1b:"为玩具宣传，\n拍开箱视频。",subb:"还可以加入AI制作的森罗3D动画。",
+xv:"视频：森罗动画、金笼封印、双手打开玩具袋和宝箱的画面",x1:"动画画面：森罗抱着金色宝珠",x2:"动画画面：龙被关在金色笼子里",x3:"实拍：双手撕开粉色袋子，里面能看到玩具",x5:"实拍：用手把人偶放在金红色玩具上",x6:"动画画面：森罗用发光的剑和龙战斗"}};
+
+/* headline A/B: ?h=a or ?h=b forces a side; otherwise each viewer gets one side at random and keeps it */
+const AB=(()=>{let v=(location.search.match(/[?&]h=([ab])/)||[])[1];if(v)return v;
+  try{v=localStorage.getItem("sp-ab")}catch(e){}
+  if(v!=="a"&&v!=="b"){v=Math.random()<.5?"a":"b";try{localStorage.setItem("sp-ab",v)}catch(e){}}return v})();
+document.documentElement.dataset.ab=AB;
+/* counts go to the artifact's db: one doc per viewer under ab/, readable only by editors; the owner is not counted */
+const abLog=(()=>{let ref=null,doc=null,q=[];
+  (async()=>{try{if(!window.claude)return;const db=await claude.use("db"),user=await claude.use("user");
+    if(!db||!user||user.isOwner())return;const id=await user.id();if(!id)return;
+    ref=db.doc("ab/"+id);const g=await ref.get();doc=g&&g.exists?JSON.parse(JSON.stringify(g.data())):null;
+    if(!doc||doc.v!==AB)doc={v:AB,views:0,doors:0,pages:{}};
+    doc.views++;await ref.set(doc);q.splice(0).forEach(f=>f())}catch(e){ref=null}})();
+  let busy=false,again=false;const save=()=>{if(!ref)return;if(busy){again=true;return}busy=true;
+    ref.set(doc).catch(()=>{}).finally(()=>{busy=false;if(again){again=false;save()}})};
+  return k=>{const f=()=>{doc.doors++;doc.pages[k]=(doc.pages[k]||0)+1;save()};ref?f():q.length<50&&q.push(f)}})();
+const PAGES=[["concept","n2","n2s"],["about","n1","n1s"],["collab","n3","n3s"],["contact","n5","n5s"]];
+const byId=id=>document.getElementById(id);
+const stage=byId("stage"),vHome=byId("v-home"),vPage=byId("v-page"),pnav=byId("pnav"),menu=byId("menu");
+PAGES.forEach(([p,i,s],x)=>{const b=document.createElement("button");b.className="door clay d"+(x+1);
+  b.innerHTML='<span class="nm" data-i="'+i+'"></span><span class="ns" data-i="'+s+'"></span><img class="ic" alt="" src="images/clay_'+["pocket","star","toys","mail"][x]+'.webp" onerror="this.remove()">';
+  b.onclick=()=>{abLog(p);go(p)};menu.appendChild(b)});
+pnav.innerHTML=PAGES.map(([p,i])=>'<button data-p="'+p+'" data-i="'+i+'"></button>').join("");
+pnav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+const arrowSvg='<svg viewBox="0 0 60 30" aria-hidden="true"><use href="#arrow"/></svg>';
+const fic=n=>'<img class="fi" alt="" src="images/clay_'+n+'.webp" onerror="this.remove()">';
+document.querySelectorAll("[data-flow]").forEach(o=>{o.innerHTML='<li class="clay st">'+fic("chat")+'<span data-i="fl1"></span></li><li class="to">'+arrowSvg+'</li><li class="clay st">'+fic("hands")+'<span data-i="fl2"></span></li><li class="to">'+arrowSvg+'</li><li class="clay st">'+fic("quote")+'<span data-i="fl3"></span></li>'});
+byId("home-btn").onclick=()=>go("");
+
+function go(p){
+  const home=!p;vHome.hidden=!home;vPage.hidden=home;pnav.hidden=home;
+  document.querySelectorAll(".pg").forEach(s=>s.hidden=s.dataset.p!==p);
+  pnav.querySelectorAll("button").forEach(b=>{if(b.dataset.p===p)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  vPage.scrollTop=0;vHome.scrollTop=0;document.body.dataset.pg=p||"home";
+  if(home&&!still)vid.play().catch(()=>{});else vid.pause();
+  if(sm)apply(sm[0],sm[1]);
+  try{posePage(p)}catch(e){}  // not ready yet during the first load
+  try{history.replaceState(null,"",p?"#"+p:"#")}catch(e){}
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!byId("ask").open)go("")});
+
+function setLang(l){
+  document.documentElement.lang=l==="zh"?"zh-Hans":l;
+  document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=T[l][e.dataset.i]||""});
+  document.querySelectorAll("[data-a]").forEach(e=>{const v=T[l][e.dataset.a]||"";if(e.tagName==="VIDEO")e.setAttribute("aria-label",v);else e.alt=v});
+  if(AB==="b")document.querySelectorAll('[data-i="h1"],[data-i="sub"]').forEach(e=>{e.textContent=T[l][e.dataset.i+"b"]||e.textContent});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  try{localStorage.setItem("sp-lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* the loop is anime (0-2.2s), seal (2.2-4.55s), unbox (rest); the matching step lights up */
+const vid=byId("loop"),stepEls=[...byId("steps").children];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(still){vid.removeAttribute("autoplay");vid.pause()}
+vid.addEventListener("timeupdate",()=>{const t=vid.currentTime,k=t<2.2?0:t<4.55?1:2;stepEls.forEach((e,i)=>e.classList.toggle("on",i===k))});
+
+/* Shinra's life. One loop drives every Shinra on screen.
+   Head = which of the 61 turn frames (0 far left, 30 front, 60 far right), on a slightly bouncy spring.
+   Body = lean and sway that trail the head on a slower spring, so turns have weight and settle with a tiny overshoot.
+   On top: uneven breathing with the odd sigh, small eye-darts while waiting, looking around at the page,
+   dozing off when nobody moves, waking with a start, and a squashy hop when something catches his eye. */
+const FN=61,FC=30;
+const pos=i=>(i%9)*12.5+"% "+Math.floor(i/9)*100/6+"%";
+const rigs=[...document.querySelectorAll(".shinra")].map(h=>{const r=document.createElement("div");r.className="rig";const sp=document.createElement("div");sp.className="spr";sp.style.backgroundPosition=pos(FC);r.appendChild(sp);const s2=document.createElement("div");s2.className="spr s2";s2.style.backgroundPosition=pos(FC);s2.style.opacity=0;r.appendChild(s2);h.appendChild(r);return{h,r,sp,s2,shown:FC,face:FC,face2:FC}});
+const fine=matchMedia("(pointer:fine)").matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const L={tx:innerWidth/2,ty:innerHeight/2,     // where he wants to look (screen px)
+  hx:0,hv:0,hy:0,hyv:0,                         // head: position and speed (-1..1)
+  bx:0,bv:0,                                    // body lean trailing the head
+  br:0,brT:3.8,brA:1,sigh:0,nextSigh:performance.now()+rnd(14e3,26e3),
+  dart:0,dartAt:0,lastMove:performance.now(),cursor:null,away:true,
+  sleep:0,mode:"awake",glanceAt:0,glanceI:0,last:performance.now()};
+let sm=null;                                    // kept for go(): it calls apply() after a page change
+function apply(){L.last=performance.now()}
+function aim(x,y){L.tx=x;L.ty=y}
+function hop(big){if(still)return;L.hopUntil=performance.now()+(big?800:620);rigs.forEach(g=>{g.h.classList.remove("hop","hopbig");void g.h.offsetWidth;g.h.classList.add(big?"hopbig":"hop")})}
+/* on each page Shinra greets you with a gesture for a moment, then goes back to following you */
+const POSE={about:"point_r",collab:"offer",contact:"point"};  // no raised-hand wave: it can read like a salute
+const pgOf=g=>{const pg=g.h.closest(".pg");return pg?pg.dataset.p:"home"};
+rigs.forEach(g=>{const k=POSE[pgOf(g)];if(!k)return;
+  const e=document.createElement("div");e.className="pose";e.style.backgroundImage="url(images/pose_"+k+".webp)";g.r.appendChild(e);g.pose=e});
+let poseT=0;
+function posePage(p){clearTimeout(poseT);rigs.forEach(g=>g.h.classList.remove("posing"));
+  const g=rigs.find(g=>g.pose&&pgOf(g)===(p||"home"));if(!g)return;
+  g.h.classList.add("posing");if(still)return;
+  g.h.classList.remove("hop","hopbig");void g.h.offsetWidth;g.h.classList.add("hop");
+  poseT=setTimeout(()=>g.h.classList.remove("posing"),2600)}
+function kick(v){L.hv+=v;L.bv+=v*.6}            // a sudden jolt to head and body (surprise, wake-up)
+function wake(){if(L.mode==="asleep"||L.sleep>.35){hop(true);kick(rnd(-1.2,1.2))}L.mode="awake";L.sleep=0}
+const centerOf=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* things on the page he finds interesting when the cursor rests */
+function interesting(){const v=[...document.querySelectorAll(".view:not([hidden]) .tv, .view:not([hidden]) .door, .view:not([hidden]) .ph, .view:not([hidden]) .btn, .view:not([hidden]) .bubble")].filter(e=>e.getBoundingClientRect().width);
+  return v.length?v[Math.floor(Math.random()*v.length)]:null}
+
+function frame(now){
+  const dt=Math.min(.05,(now-L.prev||16)/1000);L.prev=now;
+  const idle=now-L.lastMove;
+  /* moods: awake -> glancing around (2.5s still) -> dozing (25s still) */
+  if(L.mode==="awake"&&idle>2500&&now>L.glanceAt){
+    const el=Math.random()<.75?interesting():null;
+    if(el){const[c,d]=centerOf(el);aim(c,d)}else aim(innerWidth*rnd(.1,.9),innerHeight*rnd(.3,.6));
+    if(L.cursor&&Math.random()<.35)aim(L.cursor[0],L.cursor[1]);   // checks back on you now and then
+    L.glanceAt=now+rnd(1100,2600)}
+  if(idle>25000&&L.mode!=="asleep")L.mode="asleep";
+  L.sleep+=((L.mode==="asleep"?1:0)-L.sleep)*dt*(L.mode==="asleep"?.35:4);
+  /* small eye-darts while waiting, never while following a moving cursor */
+  if(idle>600&&now>L.dartAt){L.dart=rnd(-.07,.07)*(1-L.sleep);L.dartAt=now+rnd(700,2200)}
+  if(idle<600)L.dart*=.85;
+  /* breathing: each breath a little different, a deeper sigh every ~20s, slow and deep when dozing */
+  const rate=1/(L.brT*(1+L.sleep*.7));L.br+=dt*rate;
+  if(L.br>=1){L.br-=1;L.brT=rnd(3.1,4.6);L.brA=rnd(.75,1.15)}
+  if(now>L.nextSigh&&L.sleep<.5){L.sigh=1;L.nextSigh=now+rnd(16e3,30e3)}
+  L.sigh=Math.max(0,L.sigh-dt*.45);
+  const inhale=Math.sin(L.br*Math.PI*2-Math.PI/2)*.5+.5;          // 0..1
+  const breath=inhale*L.brA*(1+L.sleep*.6)+Math.sin((1-L.sigh)*Math.PI)*1.6*(L.sigh>0);
+  const sr=stage.getBoundingClientRect();
+  rigs.forEach((g,gi)=>{
+    const hr=g.h.getBoundingClientRect();if(!hr.width)return;
+    const cx=hr.left+hr.width/2,cy=hr.top+hr.height*.55;
+    let nx=Math.max(-1,Math.min(1,(L.tx-cx)/(sr.width*.42)))+L.dart;
+    let ny=Math.max(-1,Math.min(1,(L.ty-cy)/(sr.height*.6)));
+    nx*=1-L.sleep*.85;ny=ny*(1-L.sleep)+L.sleep*.5;                // dozing: head drifts to the front and sinks
+    if(gi===0){
+      /* head spring (a touch bouncy) and body spring (slower, trails the head) */
+      L.hv+=((nx-L.hx)*95-L.hv*13)*dt;L.hx+=L.hv*dt;
+      L.hyv+=((ny-L.hy)*60-L.hyv*12)*dt;L.hy+=L.hyv*dt;
+      L.bv+=((L.hx-L.bx)*28-L.bv*7.5)*dt;L.bx+=L.bv*dt;
+    }
+    const h=Math.max(-1,Math.min(1,L.hx)),fi=FC+h*(h<0?FC:FN-1-FC),i=Math.round(fi);
+    /* between two turn frames, fade the next one in on top, so the head turns smoothly instead of stepping */
+    let f=Math.floor(fi),t=fi-f;
+    if(g.eyeOn){f=Math.round(i/3)*3;t=0}                        // an eye overlay shows: use the exact frame it was made from
+    if(f>=FN-1){f=FN-1;t=0}
+    g.shown=i;
+    if(f!==g.face){g.face=f;g.sp.style.backgroundPosition=pos(f)}
+    if(f+1!==g.face2&&f<FN-1){g.face2=f+1;g.s2.style.backgroundPosition=pos(f+1)}
+    const op=t<.04?0:t>.96?1:t;if(op!==g.op){g.op=op;g.s2.style.opacity=op}
+    const nod=L.sleep*Math.sin(now/1900)*.9;                      // dozing nod
+    const lean=L.bx*1.8+(L.hx-L.bx)*-1.4+nod;                      // body lags, then catches up
+    const sx=1+breath*.006-L.sleep*.004,sy=1+breath*.018-L.sleep*.02;
+    g.r.style.transform="translate("+(L.bx*hr.width*.022)+"px,"+(-breath*hr.height*.011+L.sleep*hr.height*.012+L.hy*hr.height*.006)+"px) rotate("+lean+"deg) scale("+sx+","+sy+")";
+  });
+  eyes(now);
+  requestAnimationFrame(frame);
+}
+/* eyes: blink, sleepy, happy overlays (images/eyes_*.webp, 21 cells = every 3rd turn frame). Unused until loaded. */
+const EYE={};["blink","sleepy","happy"].forEach(k=>{const im=new Image();im.onload=()=>{EYE[k]=true};im.src="images/eyes_"+k+".webp"});
+rigs.forEach(g=>{const e=document.createElement("div");e.className="eye";g.r.appendChild(e);g.e=e;
+  g.h.addEventListener("animationend",()=>g.h.classList.remove("hop","hopbig"))});
+const epos=i=>{const k=Math.round(i/3);return (k%7)*100/6+"% "+Math.floor(k/7)*50+"%"};  // 3コマおきの21コマから一番近いもの
+let blinkUntil=0,nextBlink=performance.now()+rnd(1500,4000);
+function eyes(now){
+  /* まばたき: 2.2〜6秒おき、0.11〜0.16秒。ときどき2回続けて */
+  if(now>nextBlink){blinkUntil=now+rnd(110,160);nextBlink=now+(Math.random()<.18?rnd(220,320):rnd(2200,6000))}
+  const blink=now<blinkUntil,hopping=now<(L.hopUntil||0)   /* by time: Shinras on hidden pages never get animationend */;
+  let k=null;
+  if(L.sleep>.9&&EYE.blink)k="blink";                       // ぐっすり: 目を閉じる
+  else if(blink&&EYE.blink)k="blink";
+  else if(L.sleep>.45&&EYE.sleepy)k="sleepy";               // うとうと: 半分閉じる
+  else if(hopping&&EYE.happy)k="happy";                     // ジャンプ中: 笑い目
+  rigs.forEach(g=>{
+    if(!k){if(g.eyeOn){g.eyeOn=false;g.e.style.display="none";g.ek=null}return}
+    if(!g.eyeOn){g.eyeOn=true;g.e.style.display="block"}
+    if(g.ek!==k){g.ek=k;g.e.style.backgroundImage="url(images/eyes_"+k+".webp)"}
+    const ep=epos(g.shown);if(g.ep!==ep){g.ep=ep;g.e.style.backgroundPosition=ep}});
+}
+
+if(!still){
+  requestAnimationFrame(frame);
+  if(fine){
+    let px=0,pt=0;
+    addEventListener("pointermove",e=>{const now=performance.now();
+      const sp=Math.hypot(e.clientX-px,e.clientY-(L.cursor?L.cursor[1]:e.clientY))/Math.max(1,now-pt);px=e.clientX;pt=now;
+      if(L.away){L.away=false;if(now-L.lastMove>1500)hop()}            // you came back: he notices
+      if(sp>3.2&&now-L.lastMove<200)kick((e.clientX>innerWidth/2?1:-1)*.5); // a fast flick startles him a little
+      wake();L.lastMove=now;L.cursor=[e.clientX,e.clientY];aim(e.clientX,e.clientY)});
+    document.documentElement.addEventListener("pointerleave",()=>{L.away=true;L.cursor=null;L.lastMove=performance.now()-2500;aim(innerWidth/2,innerHeight*.45)});
+  }else{
+    /* touch: no cursor, so he looks around on his own with pauses, like he is curious about the page */
+    L.lastMove=performance.now()-2500;
+    stage.addEventListener("pointerdown",e=>{wake();L.lastMove=performance.now();L.mode="awake";aim(e.clientX,e.clientY);hop()});
+  }
+  /* the loop changes scene: he glances at the video when it does */
+  vid.addEventListener("timeupdate",()=>{const k=vid.currentTime<2.2?0:vid.currentTime<4.55?1:2;
+    if(k!==L.scene){L.scene=k;if(performance.now()-L.lastMove>1200&&L.mode==="awake"&&!vHome.hidden){const[c,d]=centerOf(document.querySelector(".tv"));aim(c,d);L.glanceAt=performance.now()+1800}}});
+}
+/* touching an entrance makes Shinra hop and look at it */
+document.addEventListener("pointerover",e=>{const b=e.target.closest&&e.target.closest("#menu button,#menu a");if(!b||b.contains(e.relatedTarget))return;
+  const[c,d]=centerOf(b);wake();L.lastMove=performance.now();aim(c,d);hop()});
+document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest("#menu")){const[c,d]=centerOf(e.target);aim(c,d)}});
+
+let saved="ja";try{saved=localStorage.getItem("sp-lang")||"ja"}catch(e){}
+setLang(T[saved]?saved:"ja");
+
+/* inquiry form: sent to Formspree (same form as the shinrapocket.com contact form). */
+const FORM_URL="https://formspree.io/f/xpqndgad";
+(()=>{const dlg=byId("ask"),f=byId("ask-f"),st=byId("ask-st"),btn=byId("ask-go");
+  const tx=()=>{const l=document.documentElement.lang;return T[l.startsWith("zh")?"zh":l==="en"?"en":"ja"]};
+  const say=(k,ng)=>{st.textContent=k?tx()[k]||"":"";st.classList.toggle("ng",!!ng)};
+  byId("cta-btn").onclick=()=>{say("");if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");f.querySelector("input").focus()};
+  byId("ask-x").onclick=()=>dlg.close();
+  f.onsubmit=async e=>{e.preventDefault();
+    let bad=null;
+    f.querySelectorAll("[required]").forEach(i=>{const ok=i.type==="checkbox"?i.checked:i.value.trim()!==""&&i.checkValidity();i.setAttribute("aria-invalid",String(!ok));if(!ok&&!bad)bad=i});
+    if(bad){say("f_miss",true);bad.focus();return}
+    btn.disabled=true;say("f_sending");
+    try{
+      const v=n=>f.elements[n].value.trim();
+      const item={at:new Date().toISOString(),lang:document.documentElement.lang,company:v("company"),name:v("name"),email:v("email"),product:v("product"),url:v("url"),kind:f.elements.kind.value,when:v("when"),message:v("message")};
+      const r=await fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(Object.assign({_subject:"Shinra Pocket 見積もり依頼: "+item.company,_replyto:item.email},item))});
+      if(!r.ok)throw new Error("send "+r.status);
+      f.reset();f.querySelectorAll("[aria-invalid]").forEach(i=>i.removeAttribute("aria-invalid"));say("f_done");
+    }catch(err){say("f_ng",true)}finally{btn.disabled=false}};
+})();
+const h0=(location.hash||"").slice(1);go(PAGES.some(p=>p[0]===h0)?h0:"");
+</script>
+</body>
+</html>
