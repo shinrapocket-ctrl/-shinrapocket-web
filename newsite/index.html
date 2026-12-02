@@ -311,6 +311,80 @@ main{flex:1;min-height:0;position:relative}
   *{animation:none!important;transition:none!important}
   .tv .still{display:block}
 }
+/* phone: every page fits one screen */
+@media (max-width:699px){
+  .bar{padding-block:6px 4px}
+  .view{padding-bottom:0}
+  /* home: title, the clip and the four doors share one screen */
+  #v-home{padding-top:6px;padding-bottom:10px;overflow-y:auto}
+  .chip{font-size:13px}
+  #v-home h1{font-size:min(30px,7.8vw);margin-top:8px}
+  :root:lang(en) #v-home h1{font-size:min(28px,7.2vw)}
+  .sub{font-size:14px;margin-top:6px}
+  .show{flex:1 1 0;height:auto;min-height:150px;margin-top:8px;container-type:size}
+  .tv{left:24vw;right:auto;top:2cqh;height:94cqh;border-width:5px;border-radius:18px}
+  #v-home .cloud{left:0;top:0;width:min(18vw,16cqh)}
+  .steps{left:0;top:14cqh;bottom:10cqh}
+  .steps li{font-size:min(16px,6cqh)}
+  .note{display:none}
+  #v-home .shinra{width:min(36vw,44cqh);right:-6vw;bottom:2cqh}
+  #v-home .hill{width:min(40vw,48cqh);height:min(10vw,12cqh);right:-10vw;bottom:-2cqh}
+  #v-home .s1{top:2cqh;width:min(7vw,8cqh)}
+  .doors{margin-top:10px;gap:8px 10px}
+  .door{min-height:52px;padding:6px 12px;padding-right:52px}
+  .door .nm{font-size:min(18px,4.8vw)}
+  .door .ns{font-size:11px}
+  .door .ic{width:46px}
+
+  /* sub pages: words on top, Shinra takes whatever height is left */
+  .pg{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+  .pg h2,.contact h2{font-size:min(28px,7.4vw)}
+
+  .concept{grid-template-rows:auto auto 1fr}
+  .concept h2{padding-top:8px}
+  .trio{gap:10px;margin-top:10px}
+  .trio li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;align-content:center}
+  .trio .ph{grid-row:1/3;width:min(24vw,13.5dvh);height:auto;border-width:4px}
+  .trio .coin{width:28px;height:28px;font-size:15px;top:-6px;left:-6px}
+  .trio h3{font-size:18px;margin-top:0;align-self:end}
+  .trio p{font-size:13px;align-self:start}
+  .pn{align-self:end;margin:8px 0 10px}
+
+  .about{grid-template-rows:auto minmax(0,1fr);row-gap:6px;overflow:hidden;position:relative}
+  .about .words{padding-top:6px}
+  .about .nm,:root:lang(en) .about .nm{font-size:min(56px,14vw)}
+  .bubble{font-size:17px;padding:10px 16px;margin-top:10px}
+  .facts{margin-top:12px;gap:8px}
+  .facts li{font-size:14px}
+  .about .shinra{position:relative;grid-row:2;height:100%;width:auto;max-width:100%;justify-self:center;left:auto;bottom:auto;margin:0;z-index:2}
+  .about .hill{position:absolute;display:block;left:-16px;right:-16px;width:auto;bottom:-3vw;height:14vw;margin:0}
+
+  .collab{grid-template-rows:auto auto minmax(0,1fr)}
+  .contact{grid-template-rows:auto minmax(0,1fr)}
+  .collab .words,.contact .words{padding-top:6px}
+  .lead{font-size:14px}
+  .collab .lead{margin-top:4px}
+  .flowbox,.contact .flowbox{margin-top:10px}
+  .flowbox h3{font-size:14px}
+  .flow,.collab .flow{margin-top:4px;flex-wrap:nowrap;gap:4px}
+  .flow li,.collab .flow li{font-size:12px;padding:.35em .7em .4em}
+  .flow .fi{width:1.6em;height:1.6em}
+  .flow .to,.collab .flow .to{width:12px}
+  .kinds{margin-top:12px;gap:10px}
+  .kinds .ph{width:min(19vw,11dvh);border-width:3px}
+  .kinds li{gap:12px}
+  .kinds h3{font-size:16px}
+  .kinds p{font-size:12.5px}
+  .collab .peek,.contact .peek{position:relative;height:auto;min-height:0;margin:6px -16px 0;overflow:hidden;container-type:size}
+  .collab .shinra{width:auto;height:min(92cqh,60vw);left:auto;right:8vw;bottom:2cqh}
+  .collab .hill{width:auto;left:0;right:0;height:min(22cqh,13vw);bottom:-6cqh}
+  .contact .btn{margin-top:10px}
+  .soonp{font-size:12px;margin-top:8px}
+  .contact .shinra{width:auto;height:min(94cqh,72vw);right:6vw;bottom:2cqh}
+  .contact .hill{width:auto;left:0;right:0;height:min(22cqh,14vw);bottom:-6cqh}
+  .contact .bubble{left:16px;right:auto;top:auto;bottom:40cqh;font-size:15px}
+}
+/*end-fit*/
 </style>
 </head>
 <body>
