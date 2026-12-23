@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinra Pocket — リンク</title>
+<meta name="description" content="しんらポケットのショップ・SNS・遊び方のリンクまとめ">
+<meta name="robots" content="noindex">
+<link rel="preload" href="links.json" as="fetch" crossorigin>
+<style>
+  :root{--yellow:#FFD400;--ink:#0E0E0E;--paper:#FAFAF7;--muted:#5b5a53;--red:#B3261E;--gold:#8B6508}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    background-image:radial-gradient(rgba(14,14,14,.07) 1.2px,transparent 1.3px);background-size:22px 22px}
+  .band{width:100%;height:10px;background:var(--yellow);border-bottom:2px solid var(--ink)}
+  main{position:relative;width:100%;max-width:440px;padding:22px 20px 24px;display:flex;flex-direction:column;align-items:center}
+
+  /* 上：ロゴ（左）とケース（右）。最初はフタを閉じている */
+  header{width:100%;display:flex;align-items:flex-end;justify-content:center;padding-top:14px;position:relative} /* ロゴと題名はページの真ん中、ケースは右の端（下の枠とそろえる） */
+  header .case{position:absolute;right:0;bottom:18px;margin-bottom:0}
+  .brand{display:flex;flex-direction:column;align-items:center}
+  .logo{width:min(190px,48vw);height:auto}
+  .lead{font-size:14px;line-height:1.6;text-align:center;margin-top:8px}
+  .lead small{display:block;color:var(--muted);font-size:12px}
+  .case{position:relative;width:65px;height:104px;flex:none;border:0;background:none;cursor:pointer;transform-origin:0 100%;-webkit-tap-highlight-color:transparent;margin-bottom:18px}
+  .case img{display:block;width:65px;height:104px;pointer-events:none;user-select:none}
+  .case .cbody{position:absolute;left:0;top:0;width:65px;height:104px;transform-origin:50% 55%}
+  /* フタ：8コマの絵（3Dデータを45度ずつ回して描いた）。回すときはコマを送る＝表面の模様が回る */
+  .case .cap{position:absolute;left:0;top:.8px;width:65px;height:36.6px;z-index:2;background:url(cap_spin.png) 0 0/520px 36.6px no-repeat;pointer-events:none}
+  .case{z-index:6}
+  .tap{position:absolute;left:-12px;bottom:-18px;width:78px;text-align:center;font-size:10px;color:var(--muted);pointer-events:none}
+
+  /* コイン（火・水・風。最後まで同じコイン） */
+  .coin{position:absolute;width:56px;height:56px;z-index:5;pointer-events:none}
+  .coin img{width:100%;height:100%;display:block}
+  .coin .n{position:absolute;right:9px;top:5px;font:700 10px/1 sans-serif;color:#3a3a38}
+  .coin.gold img{filter:sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.08) drop-shadow(0 0 6px rgba(255,190,0,.95))}
+  .coin.gold .n{color:#6b4a00}
+  .spark{position:absolute;width:8px;height:8px;background:#FFC400;border:1.5px solid var(--ink);pointer-events:none;z-index:6;animation:spark .8s ease-out forwards}
+  @keyframes spark{from{opacity:1;transform:translate(0,0) rotate(45deg)}to{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(225deg) scale(.4)}}
+
+  /* おみくじの紙：左にコインの置き場、右に運勢と一言 */
+  .slip{width:100%;margin:14px 0 22px;min-height:76px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 var(--ink);position:relative}
+  /* コインのくぼみ */
+  .slot{width:52px;height:52px;flex:none;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 40%,#ecebe4,#f7f6f1 70%);box-shadow:inset 0 3px 6px rgba(14,14,14,.28),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.8)}
+  .slot .coin{position:absolute;left:-2px;top:-2px} /* コインの絵の丸（直径50px）を、くぼみ（52px）の真ん中にぴったり */
+  .res{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+  .k{flex:none;writing-mode:vertical-rl;font:700 19px/1 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--red);border-left:2px solid var(--red);padding-left:7px;min-height:42px;letter-spacing:.06em}
+  .k:empty{display:none}
+  .slip.gold{background:#FFF6C2}.slip.gold .k{color:var(--gold);border-color:var(--gold);font-size:15px}
+  .slip.kyo .k{color:#2b2b2b;border-color:#2b2b2b}
+  .msg{font-size:14px;line-height:1.55}
+  .msg small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .res.in{animation:fadein .35s ease}
+  @keyframes fadein{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+
+  /* 宝の地図の点線（ボタンの左を通って、最後に ✕ ） */
+  .list{position:relative;width:100%}
+  .trail{position:absolute;left:-2px;top:8px;bottom:-26px;width:2px;border-left:2px dashed rgba(14,14,14,.28)}
+  .x{position:absolute;left:-9px;bottom:-40px;font:700 18px/1 sans-serif;color:var(--red)}
+  nav{display:flex;flex-direction:column;gap:12px;padding-left:12px}
+  a.btn{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;
+    box-shadow:0 4px 0 var(--ink);transition:transform .1s, box-shadow .1s, background .15s;opacity:0;animation:in .35s ease forwards;-webkit-tap-highlight-color:transparent}
+  a.btn:hover,a.btn:focus-visible{background:#FFF6C2;outline:none}
+  a.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+  a.btn.main{background:var(--yellow)}
+  a.btn .ic{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .45s}
+  a.btn.main .ic{background:var(--paper)}
+  a.btn:hover .ic,a.btn:active .ic{transform:rotateY(180deg)}
+  a.btn .ic svg{width:18px;height:18px}
+  .t{flex:1}
+  .t span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+  .arrow{font-size:18px}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .sep{display:flex;align-items:center;gap:10px;margin:14px 0 2px;font-size:12px;color:var(--muted)}
+  .sep::before,.sep::after{content:"";flex:1;border-top:2px dotted rgba(14,14,14,.25)}
+  a.btn.other{background:var(--paper);border-style:dashed;box-shadow:0 3px 0 rgba(14,14,14,.35);font-size:15px}
+  .again{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+  /* 決まった回数押した人へ：ひみつのクーポン（コインの名前の横に小さく。回数は links.json） */
+  .msg small .cp{margin-left:5px;font-size:10px;color:var(--muted);animation:fadein .6s ease}
+  .msg small .cp code{font:700 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--ink);background:#FFF6C2;padding:1px 4px;border-radius:3px;user-select:all;-webkit-user-select:all}
+  .err{font-size:14px;line-height:1.7;text-align:center}
+  .err a{color:var(--ink);font-weight:700}
+  footer{margin-top:auto;padding:52px 0 24px;font-size:12px;color:var(--muted);text-align:center}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}a.btn,.slip.show{opacity:1}}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<main>
+  <header id="head">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="Shinra Pocket" width="190" height="87">
+      <p class="lead">持ち運べるボードゲーム<small>ひとりでも、みんなでも</small></p>
+    </div>
+    <button class="case" id="case" aria-label="ケースを押すと、コインのおみくじ">
+      <span class="cbody" id="cbody"><img src="case_body.png" alt="" width="65" height="104"></span>
+      <span class="cap" id="cap"></span>
+      <span class="tap">押してみて</span>
+    </button>
+  </header>
+
+  <div class="slip" id="slip" aria-live="polite">
+    <div class="slot" id="slot"></div>
+    <div class="res" id="res"><span class="k" id="k"></span><p class="msg" id="msg">ケースを押すと、フタが外れてコインがころん。今日の運勢です</p></div>
+  </div>
+
+  <div class="list">
+    <div class="trail" aria-hidden="true"></div><div class="x" aria-hidden="true">✕</div>
+    <nav id="links" aria-label="リンク"></nav>
+  </div>
+  <footer>© Shinra Pocket</footer>
+</main>
+
+<script>
+/* ボタンとおみくじの言葉は links.json だけを直せば変わる（このファイルは触らなくてよい） */
+const I={
+  shop:'<path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  play:'<circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="16" r="3.5"/><path d="M14 5h5v5M5 14v5h5"/>',
+  line:'<path d="M12 4C7 4 3 7.2 3 11.2c0 3.6 3.2 6.5 7.5 7.1L9.8 21l3.6-2.8C17.7 17.6 21 14.7 21 11.2 21 7.2 17 4 12 4z"/>',
+  instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+  tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.8 5.5 5"/>',
+  youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>',
+  threads:'<path d="M16.5 11.5c-.6-3-3-4-5-3.6-2.4.5-3 3-1.8 4.3 1.5 1.6 5.6 1 5.6-2.2 0-4.5-4-6-6.8-5C5.6 6 4 8.6 4 12c0 4.5 3 8 8 8 3.2 0 5.8-1.6 6.6-4.6"/>',
+  map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  coin:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>'
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let OMK=null;
+fetch('links.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  OMK=d.omikuji||null;dispatchEvent(new Event('omk'));
+  let last='';
+  document.getElementById('links').innerHTML=(d.buttons||[]).filter(b=>b&&b.url).map((b,i)=>{
+    const g=b.group||'',sep=g&&g!==last?`<div class="sep">${esc(g)}</div>`:'';last=g;
+    return sep+`<a class="btn${b.main?' main':''}${g?' other':''}" href="${esc(b.url)}" style="animation-delay:${i*60}ms">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[b.icon]||I.coin}</svg></span>
+      <span class="t">${esc(b.label)}${b.sub?`<span>${esc(b.sub)}</span>`:''}</span><span class="arrow">›</span></a>`;}).join('');
+}).catch(()=>{
+  document.getElementById('links').innerHTML='<p class="err">リンクを読み込めませんでした。<br><a href="https://shinratoys.base.shop">ショップ（BASE）はこちら</a></p>';
+});
+
+/* おみくじ：ケースを押す→フタが外れる→ケースが斜め下に傾く→コインが転がって、一言の左のくぼみに収まる
+   運勢を選ぶことと、文を選ぶことは別々（先に運勢を rates の割合で、次にその運勢×属性の文から1つ） */
+const EL=[['火','fire'],['水','water'],['風','wind']];
+addEventListener('load',()=>{EL.forEach(e=>[1,2,3].forEach(n=>{new Image().src=`coin_${e[1]}_${n}.png`}));new Image().src='cap_spin.png';});
+const main=document.querySelector('main'),cs=document.getElementById('case'),cbody=document.getElementById('cbody'),cap=document.getElementById('cap'),slip=document.getElementById('slip'),slot=document.getElementById('slot'),res=document.getElementById('res'),K=document.getElementById('k'),M=document.getElementById('msg');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TILT=-115;           // 斜め下（口が左下）
+let busy=false;
+/* 1日1回：引いた日と結果を、この端末の中（localStorage）にだけ覚える。サーバーには送らない */
+const KEY='sp_omikuji_v2';
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();};
+function loadToday(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.date===today()?v:null;}catch(_){return null;}}
+function saveToday(d){try{localStorage.setItem(KEY,JSON.stringify({...d,date:today()}));}catch(_){}}
+const RARE={gold:'約50回に1回',kyo:'約100回に1回のレアな凶'};
+function putCoin(d){const c=document.createElement('div');c.className='coin'+(d.t==='gold'?' gold':'');
+  c.innerHTML=`<img src="coin_${d.e[1]}_${d.n}.png" alt="${d.e[0]}の${d.n}のコイン">`;return c;}
+function couponHTML(){const c=(OMK&&OMK.coupon)||{};return `<span class="cp">${[c.line,c.title].filter(Boolean).map(esc).join(' ')} <code title="ひみつのクーポン">${esc(c.code||'')}</code></span>`;}
+function hasCoupon(v){const n=((OMK&&OMK.coupon)||{}).after;return n>0&&(v.more||0)>=n;} // 回数は links.json の omikuji.coupon.after の1か所だけ
+function showResult(d,again,cp){
+  K.textContent=d.f;
+  M.innerHTML=`<small>${d.e[0]}の${d.n}${d.t?'・'+RARE[d.t]:''}${cp?couponHTML():''}</small>${esc(d.line)}`+(again?`<span class="again">${esc(again)}</span>`:'');
+  slip.className='slip'+(d.t?' '+d.t:'');void res.offsetWidth;res.classList.remove('in');void res.offsetWidth;res.classList.add('in');
+}
+function againLine(){return ((OMK&&OMK.again)||[])[0]||'コインは1日1枚。続きは、また明日のお楽しみ';} // 言葉は1つに固定（押すたびに変えない）
+(()=>{const v=loadToday();if(!v)return;slot.appendChild(putCoin(v));showResult(v,'');})();
+addEventListener('omk',()=>{const v=loadToday();if(v&&hasCoupon(v))showResult(v,'',true);}); // クーポンを出した日は、開き直しても出しておく
+/* 運勢：rates（合計1）。金のコイン・大吉・中吉・小吉・吉・凶 */
+const DEF_RATES={'金のコイン':.02,'大吉':.15,'中吉':.22,'小吉':.25,'吉':.35,'凶':.01};
+function drawFortune(o){const r=o.rates||DEF_RATES,tot=Object.values(r).reduce((a,b)=>a+b,0);let x=Math.random()*tot,f='吉';
+  for(const k in r){f=k;if((x-=r[k])<0)break;}return f;}
+/* 文：運勢を決めたあとで、その運勢×コインの属性（火・水・風）の文の中から別に1つ選ぶ
+   「〇」の数字は numbers（文そのものをキーに、数字を値に）で決まったものだけ入れる */
+function drawLine(o,e,f){const L=((o.lines||{})[e[0]]||{})[f]||[];
+  const s=L.length?pick(L):'いい日になりそう',num=(o.numbers||{})[s];
+  return num!=null?s.replace(/〇/g,num):s;}
+function draw(){const o=OMK||{},e=pick(EL),n=1+Math.floor(Math.random()*3);
+  const f=drawFortune(o),line=drawLine(o,e,f).replace(/\{n\}/g,n);
+  return {e,n,f,t:f==='金のコイン'?'gold':f==='凶'?'kyo':'',line};}
+const sc=v=>RM?1:v; // 動きを減らす設定なら、ほぼ一瞬で
+cs.addEventListener('click',()=>{
+  if(busy)return;
+  const done=loadToday();
+  if(done){ // 今日はもう引いた：ケースが小さく首を振って「また明日」
+    // ケース全体（本体・フタ・帯）を1つのまとまりとして一緒に揺らす
+    cs.animate([0,-8,6,-4,0].map(r=>({transform:`rotate(${r}deg)`,transformOrigin:'50% 55%'})),{duration:sc(500),easing:'ease-in-out'});
+    // 数え方：その日の2回目以降に押した回数（この端末の中だけに覚える）。after 回目からクーポン
+    done.more=(done.more||0)+1;saveToday(done);
+    if(!slot.querySelector('.coin'))slot.appendChild(putCoin(done));
+    showResult(done,againLine(),hasCoupon(done));return;
+  }
+  busy=true;
+  const d=draw();saveToday(d);
+  const old=slot.querySelector('.coin');if(old){old.animate([{opacity:1},{opacity:0,transform:'scale(.6)'}],{duration:250}).onfinish=()=>old.remove();}
+  res.classList.remove('in');
+  run(d);
+});
+/* 流れ（ms）：押す0 → フタを3回まわしてゆるめる150〜1500 → フタを外して横へ1500〜2100 → 傾く1900〜2700
+   → コインが中から出る2500 → 転がる → 着地 → 揺れて止まる → ケースが起きる3250〜3900 → フタを戻して締める3950〜4800 */
+const A=(el,k,o)=>el.animate(k,{fill:'forwards',...o,duration:sc(o.duration),delay:sc(o.delay||0)});
+const FR=8,FW=65; // フタの絵のコマ数と幅
+function run(d){
+  A(cs,[{transform:'scale(1)'},{transform:'scale(.97,.95)'},{transform:'scale(1)'}],{duration:180,fill:'none'});
+  // 1) フタを回す：3回転。ねじのぶん少しずつ上がる（はじめはゆっくり、だんだん軽く）
+  const U=1350;
+  const ck=[];for(let i=0;i<=24;i++){const q=i/24;ck.push({offset:q,easing:'steps(1,end)',backgroundPosition:`${-((i%FR)*FW)}px 0`});}
+  cap.animate(ck,{duration:sc(U),delay:sc(150),easing:'cubic-bezier(.35,0,.7,1)',fill:'forwards'});
+  A(cap,[{transform:'translate(0,0)'},{transform:'translate(0,-2px)',offset:.33},{transform:'translate(0,-4px)',offset:.66},{transform:'translate(0,-6px)'}],{duration:U,delay:150,easing:'cubic-bezier(.35,0,.7,1)'});
+  // 2) 外れたフタを持ち上げて、ケースの上にふわっと止めておく（左はロゴ、右は端なので、横には置けない）
+  A(cap,[
+    {transform:'translate(0,-6px) rotate(0)'},
+    {transform:'translate(-4px,-20px) rotate(6deg)',offset:.35},
+    {transform:'translate(2px,-34px) rotate(-3deg)',offset:.7},
+    {transform:'translate(2px,-30px) rotate(0)',offset:.85},
+    {transform:'translate(2px,-33px) rotate(0)',offset:.93},
+    {transform:'translate(2px,-32px) rotate(0)'}
+  ],{duration:620,delay:1500,easing:'cubic-bezier(.4,.1,.5,1)'});
+  // 3) ケースが斜め下へゆっくり傾く
+  const tk=[0,TILT-5,TILT],to=[0,.8,1],tilt={duration:800,delay:1900,easing:'cubic-bezier(.45,0,.35,1)'};
+  A(cbody,tk.map((r,i)=>({transform:`rotate(${r}deg)`,offset:to[i]})),tilt);
+  // 4) コイン：ケースの中から出てきて、ころころ転がって、跳ねて、くぼみに着地
+  setTimeout(()=>coin(d),sc(2500));
+  // 5) ケースが起きる
+  setTimeout(()=>{const back={duration:650,easing:'cubic-bezier(.45,0,.35,1)'};
+    A(cbody,[{transform:`rotate(${TILT}deg)`},{transform:'rotate(5deg)',offset:.8},{transform:'rotate(0)'}],back);
+  },sc(3250));
+  // 6) フタを持ち上げて戻し、くるくる締める（1回転半）
+  setTimeout(()=>{
+    A(cap,[{transform:'translate(2px,-32px)'},{transform:'translate(1px,-20px)',offset:.45},{transform:'translate(0,-5px)',offset:.75},{transform:'translate(0,-5px)'}],{duration:520,easing:'ease-in-out'});
+    const k=[],n=12;for(let i=0;i<=n;i++)k.push({easing:'steps(1,end)',backgroundPosition:`${-(((FR*2-i)%FR)*FW)}px 0`,offset:i/n});
+    cap.animate(k,{duration:sc(650),delay:sc(520),easing:'cubic-bezier(.3,0,.6,1)',fill:'forwards'});
+    A(cap,[{transform:'translate(0,-5px)'},{transform:'translate(0,0)'}],{duration:650,delay:520,easing:'cubic-bezier(.3,0,.6,1)'});
+    setTimeout(()=>{busy=false;},sc(1200));
+  },sc(3950));
+}
+function coin(d){
+  const mr=main.getBoundingClientRect(),br=cs.getBoundingClientRect(),sr=slot.getBoundingClientRect(),pr=slip.getBoundingClientRect();
+  // 傾いたケースの口の位置と向き（回転の中心は本体の 50% 55%）
+  // 口＝本体の絵の上の、暗い穴（楕円）の中心。本体の座標で (29,12.5)・横の半径20・縦の半径7
+  const a=TILT*Math.PI/180,PX=32.5,PY=104*.55,cx=br.left-mr.left+PX,cy=br.top-mr.top+PY;
+  const MX=29,MY=12.5,ERX=20,ERY=7;
+  const rot=(x,y,t)=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];
+  const ux=Math.sin(a),uy=-Math.cos(a);                  // 口の外向き
+  const [mdx,mdy]=rot(MX-PX,MY-PY,a),mx=cx+mdx,my=cy+mdy;
+  const R=28,s0x=mx-ux*16-R,s0y=my-uy*16-R;            // ケースの中（口の少し奥）から
+  const c=putCoin(d);c.style.left=s0x+'px';c.style.top=s0y+'px';c.style.zIndex=4;main.appendChild(c);
+  const ex=sr.left-mr.left-s0x-2,ey=sr.top-mr.top-s0y-2;    // くぼみまで
+  const edge=pr.top-mr.top-2*R-s0y;                      // 紙の上のふち
+  const out=[ux*30,uy*30];                               // 口から出たところ
+  const turns0=1,turns=Math.max(1,Math.round(Math.abs(ex)/(Math.PI*2*R))),k=turns*Math.PI*2*R/Math.abs(ex||1);
+  const deg=x=>-(x*k)/(Math.PI*2*R)*360;                 // 進んだ分だけ回る。着地で数字がまっすぐになるよう、ちょうど○回転にそろえる
+  const P=[ // [時刻ms, x, y, 回転]
+    [0,0,0,0],[260,out[0],out[1],deg(out[0])],
+    [480,out[0]-14,edge,deg(out[0]-14)],            // 紙のふちに落ちる
+    [600,out[0]-26,edge-14,deg(out[0]-26)],          // ぽんと跳ねる
+    [720,out[0]-38,edge,deg(out[0]-38)],
+    [800,out[0]-46,edge-4,deg(out[0]-46)],
+    [880,out[0]-54,edge,deg(out[0]-54)],
+    [1180,ex*.62,edge,deg(ex*.62)],                  // ころころ
+    [1320,ex*.86,edge-10,deg(ex*.86)],               // くぼみの手前で小さく跳ねて
+    [1440,ex,ey,deg(ex)],                            // 着地
+    [1520,ex,ey-5,deg(ex)],
+    [1600,ex,ey,deg(ex)]
+  ],end=P[P.length-1][0];
+  c.animate(P.map(([t,x,y,r])=>({transform:`translate(${x}px,${y}px) rotate(${r}deg)`,offset:t/end})),{duration:sc(end),easing:'linear'}).onfinish=()=>{
+    c.style.left='';c.style.top='';c.style.zIndex='';c.style.transform=`rotate(${deg(ex)}deg)`;slot.appendChild(c);
+    // 着地してから、少し揺れて止まる
+    const r0=deg(ex);
+    c.animate([{transform:`rotate(${r0}deg) scale(1,1)`},{transform:`rotate(${r0+10}deg) scale(1,.94)`},{transform:`rotate(${r0-6}deg) scale(1,.97)`},{transform:`rotate(${r0+3}deg) scale(1,.99)`},{transform:`rotate(${r0}deg) scale(1,1)`}],{duration:sc(480),easing:'ease-out',fill:'forwards'});
+    if(d.t==='gold'){const ex2=sr.left-mr.left,ey2=sr.top-mr.top;for(let i=0;i<10;i++){const s=document.createElement('i');s.className='spark';const g=i/10*6.283;
+      s.style.left=(ex2+22)+'px';s.style.top=(ey2+22)+'px';s.style.setProperty('--sx',Math.cos(g)*60+'px');s.style.setProperty('--sy',Math.sin(g)*40+'px');main.appendChild(s);setTimeout(()=>s.remove(),850);}
+      if(navigator.vibrate)navigator.vibrate([30,40,30]);}
+    showResult(d,'');
+  };
+  // 口から出るまでは「口の穴の中」と「口より外」だけを見せる（胴の後ろや横から出てこないように）。
+  // 本体と同じだけ傾けた窓を重ね、穴の楕円＋口より外の形で切り抜く。その中で同じコインを動かし、外に出たら本物と入れ替える
+  if(!RM){
+    const win=document.createElement('div');
+    win.style.cssText=`position:absolute;left:${br.left-mr.left}px;top:${br.top-mr.top}px;width:65px;height:104px;pointer-events:none;z-index:7;transform-origin:${PX}px ${PY}px;transform:rotate(${TILT}deg);`+
+      `clip-path:path('M-700 -700H765V${MY}H${MX+ERX}A${ERX} ${ERY} 0 0 1 ${MX-ERX} ${MY}H-700Z')`;
+    const cl=putCoin(d);cl.style.left='0';cl.style.top='0';win.appendChild(cl);main.appendChild(win);
+    const loc=(x,y)=>{const [lx,ly]=rot(s0x+x+R-cx,s0y+y+R-cy,-a);return [lx+PX-R,ly+PY-R];};
+    const HO=3,PH=P.slice(0,HO+1),hEnd=PH[HO][0];
+    c.style.visibility='hidden';
+    cl.animate(PH.map(([t,x,y,r])=>{const [lx,ly]=loc(x,y);return {transform:`translate(${lx}px,${ly}px) rotate(${r-TILT}deg)`,offset:t/hEnd};}),{duration:hEnd,easing:'linear',fill:'forwards'});
+    setTimeout(()=>{c.style.visibility='';c.style.zIndex=7;win.remove();},hEnd);
+  } else setTimeout(()=>{c.style.zIndex=7;},sc(260));
+}
+</script>
+</body>
+</html>
