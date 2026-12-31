@@ -333,92 +333,110 @@
       "sun-fire-1": {
         "title": "魅せる戦略家",
         "desc": "熱さと計算のバランス。頭の良い熱血タイプ。",
-        "mbti": "ENTJ"
+        "mbti": "ENTJ",
+        "pal": "獅子のレオルド"
       },
       "sun-fire-2": {
         "title": "カリスマ調整役",
         "desc": "周囲を盛り上げつつ、場のバランスも見られる柔軟派。",
-        "mbti": "ENFJ"
+        "mbti": "ENFJ",
+        "pal": "鳥のフェリオ"
       },
       "sun-fire-3": {
         "title": "エネルギーの王",
         "desc": "とにかく目立って勝ちたい。圧倒的な勢いで引っ張る。",
-        "mbti": "ENFP"
+        "mbti": "ENFP",
+        "pal": "狐のヒナタ"
       },
       "sun-water-1": {
         "title": "共感する論客",
         "desc": "感情的な分析力を表に出す。人の気持ちを\"伝えてあげる\"役。",
-        "mbti": "ESFJ"
+        "mbti": "ESFJ",
+        "pal": "いるかのルミナ"
       },
       "sun-water-2": {
         "title": "癒しの太陽",
         "desc": "人に寄り添いながらも、笑顔で周囲を照らす癒し系発信者。",
-        "mbti": "ESFP"
+        "mbti": "ESFP",
+        "pal": "あざらしのソレナ"
       },
       "sun-water-3": {
         "title": "ギャップの光",
         "desc": "外は明るいが中は情熱的。優しさの中に強さを持つ目立ち屋。",
-        "mbti": "ESFP"
+        "mbti": "ESFP",
+        "pal": "かわうそのカイ"
       },
       "sun-wind-1": {
         "title": "理性で盛り上げる",
         "desc": "論理的で冷静なのに、話が面白くて引き込まれる知性派。",
-        "mbti": "ENTP"
+        "mbti": "ENTP",
+        "pal": "鷹のゼフィール"
       },
       "sun-wind-2": {
         "title": "社交の達人",
         "desc": "会話と空気読みのバランスが最高。話すことで空間を整える。",
-        "mbti": "ESTJ"
+        "mbti": "ESTJ",
+        "pal": "おうむのリアン"
       },
       "sun-wind-3": {
         "title": "論破エンタメ系",
         "desc": "知識と自信で場を引っ張る。ちょっと押しが強いけど魅力的。",
-        "mbti": "ESTP"
+        "mbti": "ESTP",
+        "pal": "チーターのゼノ"
       },
       "moon-fire-1": {
         "title": "内に燃える戦術家",
         "desc": "見た目は落ち着き、心の中で静かに燃える。状況を読む勝負師。",
-        "mbti": "INTJ"
+        "mbti": "INTJ",
+        "pal": "黒豹のクロード"
       },
       "moon-fire-2": {
         "title": "思いやりの炎",
         "desc": "周囲への配慮と自分の熱意の両立。面倒見が良く支えるタイプ。",
-        "mbti": "ISFP"
+        "mbti": "ISFP",
+        "pal": "鹿のエルム"
       },
       "moon-fire-3": {
         "title": "静かな情熱家",
         "desc": "控えめな外見とは裏腹に、内には圧倒的な行動欲と信念がある。",
-        "mbti": "INFP"
+        "mbti": "INFP",
+        "pal": "狼のロアン"
       },
       "moon-water-1": {
         "title": "感情の読解者",
         "desc": "共感力と分析力で、誰よりも深く他人を理解できる。",
-        "mbti": "INFJ"
+        "mbti": "INFJ",
+        "pal": "シャチのネレウス"
       },
       "moon-water-2": {
         "title": "共感のプロ",
         "desc": "自然と人の心に寄り添える、癒しと調和のマスター。",
-        "mbti": "ISFJ"
+        "mbti": "ISFJ",
+        "pal": "亀のアトラ"
       },
       "moon-water-3": {
         "title": "内に秘めた情熱",
         "desc": "繊細だが、目指す理想はぶれない。静かに熱い芯を持つタイプ。",
-        "mbti": "INFP"
+        "mbti": "INFP",
+        "pal": "鯉のコハク"
       },
       "moon-wind-1": {
         "title": "静かなる頭脳",
         "desc": "静かに話し、冷静に考え、淡々と正解を導く分析型。",
-        "mbti": "INTP"
+        "mbti": "INTP",
+        "pal": "ふくろうのヨルフ"
       },
       "moon-wind-2": {
         "title": "対話の橋渡し",
         "desc": "聞き役として抜群の空気読み。理論と感情の中間に立つ。",
-        "mbti": "ISTJ"
+        "mbti": "ISTJ",
+        "pal": "鶴のツムギ"
       },
       "moon-wind-3": {
         "title": "理論派サポーター",
         "desc": "控えめながら、実はすごく頭がキレる。知性で支える影の主役。",
-        "mbti": "INTJ"
+        "mbti": "INTJ",
+        "pal": "カメレオンのカゲロ"
       }
     }
   }

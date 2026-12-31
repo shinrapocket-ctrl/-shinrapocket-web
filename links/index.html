@@ -50,6 +50,7 @@
   @media (hover:hover){.dc:hover{transform:translateY(-6px) scale(1.06);z-index:2}.dc:hover img{filter:drop-shadow(0 6px 5px rgba(14,14,14,.15))}}
   .dc:focus-visible{outline:none;transform:translateY(-6px) scale(1.06);z-index:2}
   /* 診断の画面の上で、選んだコインがふわふわ浮く */
+  .dpick[hidden]{display:none!important}
   .dpick{width:56px;height:56px;margin:0 auto 6px;display:block;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(14,14,14,.15))}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
   /* タイプ診断の枠（コインをさわったときだけ出る） */
@@ -74,6 +75,14 @@
   .dres{padding:4px 2px 0;margin-top:4px}
   .dres .dt{font-size:15px;line-height:1.8;white-space:pre-line;text-align:center;user-select:all;-webkit-user-select:all}
   .dres .dt b{display:block;font-size:22px;margin-bottom:6px}
+  /* 相棒：結果が出たときに、その1体の絵だけ読み込む */
+  .pal{margin-bottom:10px;text-align:center}
+  .pal img{display:block;width:170px;height:150px;margin:0 auto 6px}
+  .pal small{display:block;font-size:12px;color:var(--muted)}.pal b{font-size:18px;line-height:1.5}
+  .pal~.dt{text-wrap:balance}
+  .dcard{max-height:100%;overflow-y:auto}
+  @media (max-height:620px){.pal img{width:125px;height:110px}.palai{margin-top:6px}}
+  .palai{margin-top:12px;font-size:10px;color:var(--muted);text-align:center}
   .dres .mb{font-size:13px;color:var(--muted)}
   .dres .row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;flex-wrap:wrap}
   .dres .cpy{border:2px solid var(--ink);border-radius:10px;background:var(--yellow);font:700 15px/1 inherit;font-family:inherit;padding:12px 18px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
@@ -258,17 +267,18 @@ fetch('links.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DG=d.diag||nul
   function result(){
     const key=`${st.s}-${st.e}-${st.n}`,T=((DG&&DG.types)||{})[key];
     if(!T){body.innerHTML='<p class="dq">読みこみ中です。もう一度どうぞ</p>';return;}
-    const mb=T.mbti||'';
-    const text=`私のタイプは「${T.title}」でした。\n${T.desc}${mb?'\n'+mb:''}\n\n${(DG&&DG.copy_tail)||'Shinra Pocket タイプ診断'}`;
-    body.innerHTML=`<div class="dres"><p class="dt" id="dt"><b>${esc(T.title)}</b>${esc(T.desc)}${mb?'\n<span class="mb">'+esc(mb)+'</span>':''}</p>
-      <div class="row"><button class="cpy" id="cpy">文をコピー</button><span class="ok" id="ok"></span><button class="again" id="again">もう一度</button></div></div>`;
+    const mb=T.mbti||'',pal=T.pal||'';
+    const text=`私のタイプは「${T.title}」でした。\n${T.desc}${mb?'\n'+mb:''}${pal?'\n相棒は、'+pal:''}\n\n${(DG&&DG.copy_tail)||'Shinra Pocket タイプ診断'}`;
+    pick.hidden=!!pal;
+    body.innerHTML=`<div class="dres">${pal?`<div class="pal"><img src="pal/${key}.webp" alt="" width="170" height="150" onerror="this.remove()"><small>あなたの相棒は</small><b>${esc(pal)}</b></div>`:''}<p class="dt" id="dt"><b>${esc(T.title)}</b>${esc(T.desc)}${mb?'\n<span class="mb">'+esc(mb)+'</span>':''}</p>
+      <div class="row"><button class="cpy" id="cpy">文をコピー</button><span class="ok" id="ok"></span><button class="again" id="again">もう一度</button></div>${pal?'<p class="palai">絵：AIで制作</p>':''}</div>`;
     document.getElementById('cpy').onclick=()=>{const ok=document.getElementById('ok');
       const done=()=>{ok.textContent='コピーしました';};
       (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('dt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');done();}catch(_){} });};
     document.getElementById('again').onclick=()=>start(st.e);
   }
   const pick=document.getElementById('dpick'),NUM={fire:1,water:2,wind:3};
-  function start(e){st.e=e;pick.src=`coin_${e}_${NUM[e]}.png`;pick.alt=`${EN[e]}のコイン`;
+  function start(e){st.e=e;pick.hidden=false;pick.src=`coin_${e}_${NUM[e]}.png`;pick.alt=`${EN[e]}のコイン`;
     dl.textContent=`タイプ診断 ・ ${EN[e]}のコイン`;box.hidden=false;document.body.style.overflow='hidden';
     step1();}
   // さわったコインが浮いてから、診断の画面を出す（どれを選んだか分かるように）
